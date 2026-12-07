@@ -84,7 +84,7 @@ class ProjectSeeder extends Seeder
 
             // --- In ontwikkeling ---
             [
-                'title' => '[NAAM LARAVEL-PROJECT]',
+                'title' => 'Laravel project',
                 'slug' => 'laravel-project',
                 'summary' => '[PLACEHOLDER: korte omschrijving van het Laravel-project]',
                 'problem' => null,
@@ -108,7 +108,7 @@ class ProjectSeeder extends Seeder
                 'sort_order' => 5,
             ],
             [
-                'title' => '[NAAM POSTMAN-PROJECT]',
+                'title' => 'Postman project',
                 'slug' => 'postman-project',
                 'summary' => '[PLACEHOLDER: korte omschrijving van het Postman-project]',
                 'problem' => null,

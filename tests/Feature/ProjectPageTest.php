@@ -54,7 +54,7 @@ class ProjectPageTest extends TestCase
         $this->assertSame(20, $laravel->progressPercentage());
         $this->assertNull($laravel->github_url);
 
-        $this->get('/')->assertSeeInOrder(['QuoteVault', 'Formulierensysteem Digikrachtig', 'Film Beheer App', 'Deze portfoliowebsite', '[NAAM LARAVEL-PROJECT]', '[NAAM POSTMAN-PROJECT]']);
+        $this->get('/')->assertSeeInOrder(['QuoteVault', 'Formulierensysteem Digikrachtig', 'Film Beheer App', 'Deze portfoliowebsite', 'Laravel project', 'Postman project']);
     }
 
     public function test_badge_is_shown_on_card_and_detail_page(): void
