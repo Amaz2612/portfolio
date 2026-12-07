@@ -1,0 +1,64 @@
+.repo-list {
+    padding: 0;
+    list-style: none;
+}
+
+.repo-card {
+    gap: var(--space-3);
+}
+
+.repo-card__name {
+    font-family: var(--font-mono);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+    letter-spacing: 0;
+    word-break: break-word;
+}
+
+.repo-card__description {
+    color: var(--color-text-muted);
+    font-size: var(--fs-sm);
+}
+
+.repo-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-4);
+    margin-top: auto;
+    padding: 0;
+    list-style: none;
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
+.repo-card__meta li {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.repo-card__meta svg {
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
+.repo-card__dot {
+    width: 0.65rem;
+    height: 0.65rem;
+    background: var(--color-accent);
+    border-radius: 50%;
+}
+
+.github__profile {
+    margin-top: var(--space-8);
+}
+
+/* Informatieve melding, o.a. voor de GitHub-fallback */
+.notice {
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius);
+    color: var(--color-text-muted);
+}

@@ -111,6 +111,19 @@ return [
         'more' => 'Meer projecten',
     ],
 
+    'github' => [
+        'eyebrow' => '04 — GitHub',
+        'title' => 'Recent op GitHub',
+        'intro' => 'Mijn openbare repositories, automatisch opgehaald via de GitHub API.',
+        'no_description' => 'Geen beschrijving.',
+        'stars' => '{0} Geen sterren|{1} 1 ster|[2,*] :count sterren',
+        'updated' => 'Bijgewerkt :date',
+        'language' => 'Taal',
+        'view_profile' => 'Bekijk mijn GitHub-profiel',
+        'fallback' => 'De repositories kunnen op dit moment niet geladen worden. Je vindt al mijn code direct op GitHub.',
+        'empty' => 'Er staan nog geen openbare repositories op mijn profiel.',
+    ],
+
     'footer' => [
         'made_with' => 'Gebouwd met Laravel, Blade en vanilla JavaScript.',
     ],
