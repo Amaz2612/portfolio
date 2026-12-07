@@ -16,11 +16,8 @@
         @case('lock')
             <rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V7a4 4 0 0 1 8 0v4" />
             @break
-        @case('check')
-            <path d="M20 6 9 17l-5-5" />
-            @break
-        @case('circle')
-            <circle cx="12" cy="12" r="8" />
+        @case('code')
+            <path d="m16 18 6-6-6-6" /><path d="m8 6-6 6 6 6" />
             @break
         @case('linkedin')
             <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" />

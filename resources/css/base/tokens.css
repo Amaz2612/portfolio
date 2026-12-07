@@ -15,6 +15,8 @@
     --color-accent-soft: rgb(45 212 191 / 0.12);
     --color-danger: #f87171;
     --color-success: #4ade80;
+    --color-warning: #fbbf24; /* projecten in ontwikkeling */
+    --color-warning-soft: rgb(251 191 36 / 0.14);
     --header-bg: rgb(11 15 20 / 0.8);
 
     /* Typografie */
@@ -68,6 +70,8 @@
     --color-accent-soft: rgb(15 118 110 / 0.1);
     --color-danger: #b91c1c;
     --color-success: #15803d;
+    --color-warning: #b45309;
+    --color-warning-soft: rgb(180 83 9 / 0.1);
     --header-bg: rgb(248 250 252 / 0.85);
     --shadow: 0 10px 30px -12px rgb(15 23 42 / 0.18);
 }

@@ -92,9 +92,14 @@ class Project extends Model
         $query->where('is_published', true);
     }
 
-    /** Volgorde zoals ingesteld in het beheer, daarna nieuwste eerst. */
+    /**
+     * Eerst afgeronde projecten, dan projecten in ontwikkeling.
+     * Binnen elke groep de volgorde uit het beheer, daarna nieuwste eerst.
+     */
     public function scopeOrdered(Builder $query): void
     {
-        $query->orderBy('sort_order')->latest('id');
+        $query->orderByRaw('status = ?', [ProjectStatus::InDevelopment->value]) // false (0) vóór true (1)
+            ->orderBy('sort_order')
+            ->latest('id');
     }
 }

@@ -46,3 +46,13 @@
     background: transparent;
     border-color: var(--color-accent);
 }
+
+/* Waarschuwingskleur voor "In ontwikkeling" */
+.badge--warning {
+    padding: 0.125rem var(--space-3);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-warning);
+    background: var(--color-warning-soft);
+    border-color: transparent;
+}

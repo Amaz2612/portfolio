@@ -118,6 +118,26 @@ return [
         'previous' => 'Vorig project',
         'next' => 'Volgend project',
         'more' => 'Meer projecten',
+
+        // Filter boven de projectenlijst
+        'filter' => [
+            'label' => 'Projecten filteren',
+            'all' => 'Alles',
+            'empty' => 'Geen projecten in deze categorie.',
+        ],
+
+        // Projecten die nog in ontwikkeling zijn
+        'in_development' => 'In ontwikkeling',
+        'progress' => 'Voortgang',
+        'expected' => 'Verwacht: :date',
+        'expected_label' => 'Verwachte oplevering',
+        'follow_progress' => 'Volg de voortgang op GitHub',
+        'repo_soon' => 'Repository volgt binnenkort',
+        'building' => 'Wat ik ga bouwen',
+        'want_to_learn' => 'Wat ik wil leren',
+        'roadmap' => 'Roadmap',
+        'roadmap_done' => 'Klaar',
+        'roadmap_open' => 'Nog te doen',
     ],
 
     'github' => [

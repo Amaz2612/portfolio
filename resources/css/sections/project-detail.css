@@ -20,10 +20,11 @@
     height: 1rem;
 }
 
-/* Eigen regel boven de titel (de terug-link ervoor is inline) */
-.project-detail__badge {
+/* Labels boven de titel (status en bijv. "Verdiepingsopdracht") */
+.project-detail__labels {
     display: flex;
-    width: fit-content;
+    flex-wrap: wrap;
+    gap: var(--space-2);
     margin-bottom: var(--space-3);
 }
 
@@ -65,7 +66,8 @@
 
 @media (min-width: 48rem) {
     .project-detail__facts {
-        grid-template-columns: auto 1fr;
+        grid-template-columns: repeat(3, auto); /* rol, technieken, (verwachte oplevering) */
+        justify-content: start;
         column-gap: var(--space-16);
     }
 }
@@ -167,4 +169,58 @@
 .pager__title {
     font-weight: 600;
     color: var(--color-text);
+}
+
+/* --- Projecten in ontwikkeling --- */
+.project-detail__progress {
+    max-width: 28rem;
+    margin-top: var(--space-8);
+}
+
+/* "Repository volgt binnenkort" in plaats van een GitHub-knop */
+.project-detail__soon {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-pill);
+}
+
+.project-detail__soon svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Roadmap als checklist: ✓ voor klaar, ○ voor open */
+.roadmap {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+}
+
+.roadmap__item {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-3);
+    color: var(--color-text-muted);
+}
+
+.roadmap__mark {
+    flex-shrink: 0;
+    width: 1.25rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--color-text-muted);
+}
+
+.roadmap__item--done {
+    color: var(--color-text);
+}
+
+.roadmap__item--done .roadmap__mark {
+    color: var(--color-success);
 }

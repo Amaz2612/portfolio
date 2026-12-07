@@ -3,6 +3,7 @@
 namespace Database\Factories;
 
 use App\Enums\ProjectRole;
+use App\Enums\ProjectStatus;
 use App\Models\Project;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Str;
@@ -27,6 +28,7 @@ class ProjectFactory extends Factory
             'learnings' => fake()->paragraph(),
             'tech' => fake()->randomElements(['PHP', 'Laravel', 'JavaScript', 'CSS', 'SQL'], 3),
             'role' => fake()->randomElement(ProjectRole::cases()),
+            'status' => ProjectStatus::Completed,
             'github_url' => 'https://github.com/example/'.Str::slug($title),
             'demo_url' => null,
             'sort_order' => 0,
@@ -38,5 +40,20 @@ class ProjectFactory extends Factory
     public function unpublished(): static
     {
         return $this->state(fn () => ['is_published' => false]);
+    }
+
+    /** Een project dat nog in ontwikkeling is, met een roadmap en (nog) zonder repository. */
+    public function inDevelopment(): static
+    {
+        return $this->state(fn () => [
+            'status' => ProjectStatus::InDevelopment,
+            'problem' => null,
+            'github_url' => null,
+            'verwachte_oplevering' => 'Februari 2027',
+            'roadmap' => [
+                ['taak' => 'Database-ontwerp', 'klaar' => true],
+                ['taak' => 'Models', 'klaar' => false],
+            ],
+        ]);
     }
 }

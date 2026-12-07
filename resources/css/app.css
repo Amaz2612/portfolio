@@ -13,6 +13,8 @@
 @import './components/buttons.css';
 @import './components/badges.css';
 @import './components/cards.css';
+@import './components/progress.css';
+@import './components/project-filter.css';
 @import './components/forms.css';
 @import './components/theme-toggle.css';
 @import './components/reveal.css';

@@ -4,6 +4,8 @@
     :image="$project->screenshots->first() ? url($project->screenshots->first()->url) : null"
     type="article"
 >
+    @php($inDevelopment = $project->isInDevelopment())
+
     <article class="project-detail">
         <header class="project-detail__header">
             <div class="container">
@@ -12,8 +14,15 @@
                     {{ __('site.projects.back') }}
                 </a>
 
-                @if ($project->badge)
-                    <p class="badge badge--highlight project-detail__badge">{{ $project->badge }}</p>
+                @if ($inDevelopment || $project->badge)
+                    <div class="project-detail__labels">
+                        @if ($inDevelopment)
+                            <span class="badge badge--warning"><span aria-hidden="true">🚧</span> {{ __('site.projects.in_development') }}</span>
+                        @endif
+                        @if ($project->badge)
+                            <span class="badge badge--highlight">{{ $project->badge }}</span>
+                        @endif
+                    </div>
                 @endif
                 <h1 class="project-detail__title">{{ $project->title }}</h1>
                 <p class="project-detail__summary">{{ $project->summary }}</p>
@@ -36,14 +45,30 @@
                             </ul>
                         </dd>
                     </div>
+                    @if ($inDevelopment && $project->verwachte_oplevering)
+                        <div>
+                            <dt>{{ __('site.projects.expected_label') }}</dt>
+                            <dd>{{ $project->verwachte_oplevering }}</dd>
+                        </div>
+                    @endif
                 </dl>
+
+                @if ($inDevelopment)
+                    <x-progress :value="$project->progressPercentage()" :id="'progress-'.$project->slug" class="project-detail__progress" />
+                @endif
 
                 <div class="project-detail__actions">
                     @if ($project->github_url)
                         <a href="{{ $project->github_url }}" class="btn btn--primary" target="_blank" rel="noopener">
                             <x-icon name="github" />
-                            {{ __('site.projects.github') }}
+                            {{ $inDevelopment ? __('site.projects.follow_progress') : __('site.projects.github') }}
                         </a>
+                    @elseif ($inDevelopment)
+                        {{-- Nog geen openbare repo: geen (kapotte) link, wel een duidelijke melding. --}}
+                        <p class="project-detail__soon">
+                            <x-icon name="lock" />
+                            {{ __('site.projects.repo_soon') }}
+                        </p>
                     @endif
                     @if ($project->demo_url)
                         <a href="{{ $project->demo_url }}" class="btn btn--secondary" target="_blank" rel="noopener">
@@ -56,20 +81,38 @@
         </header>
 
         <div class="container project-detail__body">
-            <section class="project-detail__block" aria-labelledby="problem-title" data-reveal>
-                <h2 id="problem-title">{{ __('site.projects.problem') }}</h2>
-                <x-prose :text="$project->problem" />
-            </section>
+            @if ($project->problem)
+                <section class="project-detail__block" aria-labelledby="problem-title" data-reveal>
+                    <h2 id="problem-title">{{ __('site.projects.problem') }}</h2>
+                    <x-prose :text="$project->problem" />
+                </section>
+            @endif
 
+            {{-- Bij een project in ontwikkeling beschrijven deze teksten de plannen in plaats van het resultaat. --}}
             <section class="project-detail__block" aria-labelledby="solution-title" data-reveal>
-                <h2 id="solution-title">{{ __('site.projects.solution') }}</h2>
+                <h2 id="solution-title">{{ $inDevelopment ? __('site.projects.building') : __('site.projects.solution') }}</h2>
                 <x-prose :text="$project->solution" />
             </section>
 
             <section class="project-detail__block" aria-labelledby="learnings-title" data-reveal>
-                <h2 id="learnings-title">{{ __('site.projects.learnings') }}</h2>
+                <h2 id="learnings-title">{{ $inDevelopment ? __('site.projects.want_to_learn') : __('site.projects.learnings') }}</h2>
                 <x-prose :text="$project->learnings" />
             </section>
+
+            @if (! empty($project->roadmap))
+                <section class="project-detail__block" aria-labelledby="roadmap-title" data-reveal>
+                    <h2 id="roadmap-title">{{ __('site.projects.roadmap') }}</h2>
+                    <ul class="roadmap" role="list">
+                        @foreach ($project->roadmap as $item)
+                            <li @class(['roadmap__item', 'roadmap__item--done' => $item['klaar']])>
+                                <span class="roadmap__mark" aria-hidden="true">{{ $item['klaar'] ? '✓' : '○' }}</span>
+                                <span class="visually-hidden">{{ $item['klaar'] ? __('site.projects.roadmap_done') : __('site.projects.roadmap_open') }}:</span>
+                                {{ $item['taak'] }}
+                            </li>
+                        @endforeach
+                    </ul>
+                </section>
+            @endif
 
             <section class="project-detail__block" aria-labelledby="screenshots-title" data-reveal>
                 <h2 id="screenshots-title">{{ __('site.projects.screenshots') }}</h2>

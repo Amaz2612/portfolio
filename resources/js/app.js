@@ -7,6 +7,7 @@ import { initThemeToggle } from './modules/theme.js';
 import { initReveal } from './modules/reveal.js';
 import { initConfirmForms } from './modules/confirm.js';
 import { initRoadmapEditor } from './modules/roadmap-editor.js';
+import { initProjectFilter } from './modules/project-filter.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
@@ -14,4 +15,5 @@ document.addEventListener('DOMContentLoaded', () => {
     initReveal();
     initConfirmForms();
     initRoadmapEditor();
+    initProjectFilter();
 });
