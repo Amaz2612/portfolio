@@ -1,7 +1,12 @@
 <?php
 
+use App\Http\Controllers\HomeController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+/*
+|--------------------------------------------------------------------------
+| Publieke routes
+|--------------------------------------------------------------------------
+*/
+
+Route::get('/', HomeController::class)->name('home');
