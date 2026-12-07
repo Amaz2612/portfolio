@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\ProjectStatus;
 use App\Models\Project;
 use Database\Seeders\ProjectSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -34,9 +35,26 @@ class ProjectPageTest extends TestCase
     {
         $this->seed(ProjectSeeder::class);
 
-        foreach (['quotevault', 'formulierensysteem-digikrachtig', 'portfoliowebsite', 'film-beheer-app'] as $slug) {
+        $slugs = ['quotevault', 'formulierensysteem-digikrachtig', 'film-beheer-app', 'portfoliowebsite', 'laravel-project', 'postman-project'];
+
+        foreach ($slugs as $slug) {
             $this->get("/projecten/{$slug}")->assertOk();
         }
+    }
+
+    public function test_seeded_projects_have_the_right_status_and_progress(): void
+    {
+        $this->seed(ProjectSeeder::class);
+
+        $this->assertSame(4, Project::where('status', ProjectStatus::Completed)->count());
+        $this->assertSame(2, Project::where('status', ProjectStatus::InDevelopment)->count());
+
+        // 1 van de 5 roadmap-taken is klaar, en er is nog geen repository.
+        $laravel = Project::where('slug', 'laravel-project')->firstOrFail();
+        $this->assertSame(20, $laravel->progressPercentage());
+        $this->assertNull($laravel->github_url);
+
+        $this->get('/')->assertSeeInOrder(['QuoteVault', 'Formulierensysteem Digikrachtig', 'Film Beheer App', 'Deze portfoliowebsite', '[NAAM LARAVEL-PROJECT]', '[NAAM POSTMAN-PROJECT]']);
     }
 
     public function test_badge_is_shown_on_card_and_detail_page(): void

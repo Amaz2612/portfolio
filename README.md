@@ -8,6 +8,7 @@ Mijn persoonlijke portfoliowebsite. Ik ben mbo-4 student **Software Development*
 
 - **One-pager** met hero, over mij, skills, projecten, GitHub-repo's en contact
 - **Projectpagina's** (`/projecten/{slug}`) met probleem, oplossing, wat ik geleerd heb en screenshots
+- **Projectstatus**: projecten zijn *afgerond* of *in ontwikkeling*. Projecten in ontwikkeling tonen een voortgangsbalk (handmatig of berekend uit de roadmap), een roadmap-checklist en de verwachte oplevering. Filterknoppen (Alles · Afgerond · In ontwikkeling) werken met én zonder JavaScript.
 - **GitHub-integratie**: mijn openbare repo's worden opgehaald via de GitHub REST API en een uur gecachet. Is de API niet bereikbaar, dan zie je een nette fallback in plaats van een foutmelding.
 - **Contactformulier** met server-side validatie, CSRF-bescherming, honeypot en rate limiting (max. 5 per uur per IP). Berichten worden opgeslagen en per e-mail doorgestuurd.
 - **Beheer** (`/admin`): projecten toevoegen, bewerken en verwijderen (inclusief screenshot-upload) en contactberichten lezen
@@ -151,6 +152,8 @@ Deze placeholders moet ik nog aanpassen:
 - [ ] Repository `film-beheer-app` openbaar maken op GitHub (de link geeft nu een 404), of de link aanpassen in het beheer
 - [ ] Projectteksten in het beheer nalopen, met name de technieken van Formulierensysteem Digikrachtig en de rol bij Film Beheer App
 - [ ] Screenshots van mijn projecten uploaden via `/admin`
+- [ ] Projecten in ontwikkeling invullen via `/admin`: de namen `[NAAM LARAVEL-PROJECT]` en `[NAAM POSTMAN-PROJECT]`, de omschrijvingen (`[PLACEHOLDER: ...]`) en de verwachte oplevering (`[MAAND JAAR]`). Zodra er een repository is, de GitHub-link invullen.
+- [ ] De skills in de groep "Concepten" controleren in `lang/nl/site.php`
 - [ ] Beschrijvingen toevoegen aan mijn repo's op GitHub (die worden in de GitHub-sectie getoond)
 - [ ] SMTP-gegevens instellen voor productie
 
