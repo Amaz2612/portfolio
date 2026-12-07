@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -29,6 +30,9 @@ class AppServiceProvider extends ServiceProvider
 
         // Tijdens ontwikkelen streng zijn: waarschuwt o.a. voor N+1-queries (lazy loading).
         Model::shouldBeStrict(! $this->app->isProduction());
+
+        // Nederlandse URL's voor resource routes: /admin/projecten/nieuw en /admin/projecten/1/bewerken
+        Route::resourceVerbs(['create' => 'nieuw', 'edit' => 'bewerken']);
 
         $this->configureRateLimiting();
     }

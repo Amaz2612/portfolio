@@ -3,7 +3,9 @@
  * die we hier initialiseren zodra de DOM klaar is.
  */
 import { initNavigation } from './modules/nav.js';
+import { initConfirmForms } from './modules/confirm.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
+    initConfirmForms();
 });

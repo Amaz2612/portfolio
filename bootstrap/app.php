@@ -11,7 +11,10 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Niet ingelogd op een beveiligde pagina? Dan naar het admin-loginformulier.
+        $middleware->redirectGuestsTo(fn () => route('admin.login'));
+        // Al ingelogd en toch naar de loginpagina? Dan direct naar het beheer.
+        $middleware->redirectUsersTo(fn () => route('admin.projects.index'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //
