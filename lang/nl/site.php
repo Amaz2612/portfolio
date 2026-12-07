@@ -93,7 +93,7 @@ return [
                 [
                     'title' => 'Magazijnmedewerker',
                     'place' => 'Picnic',
-                    'period' => 'Mei [JAAR] – heden',
+                    'period' => 'Mei 2026 – heden',
                     'text' => 'Nauwkeurig werken volgens vaste procedures, inclusief kwaliteitscontrole.',
                 ],
                 [
