@@ -5,4 +5,5 @@
     @include('sections.skills')
     @include('sections.projects')
     @include('sections.github')
+    @include('sections.contact')
 </x-layouts.app>

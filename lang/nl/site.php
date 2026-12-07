@@ -124,6 +124,21 @@ return [
         'empty' => 'Er staan nog geen openbare repositories op mijn profiel.',
     ],
 
+    'contact' => [
+        'eyebrow' => '05 — Contact',
+        'title' => 'Laten we kennismaken',
+        'intro' => 'Heeft jouw bedrijf een stageplek voor een gemotiveerde Software Development-student? Stuur me een bericht, ik reageer binnen twee werkdagen.',
+        'name' => 'Naam',
+        'email' => 'E-mailadres',
+        'company' => 'Bedrijf',
+        'optional' => 'optioneel',
+        'message' => 'Bericht',
+        'submit' => 'Verstuur bericht',
+        'success' => 'Bedankt voor je bericht! Ik neem zo snel mogelijk contact met je op.',
+        'has_errors' => 'Controleer de gemarkeerde velden en probeer het opnieuw.',
+        'too_many' => 'Je hebt al een aantal berichten verstuurd. Probeer het over een uur opnieuw of mail me direct.',
+    ],
+
     'footer' => [
         'made_with' => 'Gebouwd met Laravel, Blade en vanilla JavaScript.',
     ],

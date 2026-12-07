@@ -1,0 +1,55 @@
+.contact {
+    display: grid;
+    gap: var(--space-12);
+}
+
+.contact .section__header {
+    margin-bottom: var(--space-8);
+}
+
+.contact__links {
+    display: grid;
+    gap: var(--space-3);
+    padding: 0;
+    list-style: none;
+}
+
+.contact__links a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: none;
+    word-break: break-all;
+}
+
+.contact__links a:hover {
+    color: var(--color-accent);
+}
+
+.contact__links svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    color: var(--color-accent);
+}
+
+.contact__form {
+    position: relative; /* voor de honeypot */
+    padding: var(--space-6);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+}
+
+@media (min-width: 64rem) {
+    .contact {
+        grid-template-columns: 1fr 1.4fr;
+        gap: var(--space-16);
+    }
+
+    .contact__form {
+        padding: var(--space-8);
+    }
+}

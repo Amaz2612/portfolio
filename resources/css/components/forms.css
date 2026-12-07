@@ -1,0 +1,109 @@
+/* Formulieren (contactformulier en beheer) */
+.form {
+    display: grid;
+    gap: var(--space-6);
+}
+
+.form__row {
+    display: grid;
+    gap: var(--space-6);
+}
+
+@media (min-width: 40rem) {
+    .form__row {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.form__field {
+    display: grid;
+    gap: var(--space-2);
+}
+
+.form__label {
+    font-size: var(--fs-sm);
+    font-weight: 600;
+}
+
+.form__hint {
+    font-weight: 400;
+    color: var(--color-text-muted);
+}
+
+.form__input {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+textarea.form__input {
+    resize: vertical;
+    min-height: 8rem;
+}
+
+.form__input:hover {
+    border-color: var(--color-text-muted);
+}
+
+.form__input:focus-visible {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.form__input.has-error {
+    border-color: var(--color-danger);
+}
+
+.form__error {
+    font-size: var(--fs-sm);
+    color: var(--color-danger);
+}
+
+/* Checkbox met label ernaast */
+.form__check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.form__check input {
+    width: 1.125rem;
+    height: 1.125rem;
+    accent-color: var(--color-accent);
+}
+
+/* Honeypot: buiten beeld geplaatst in plaats van display:none (sommige bots slaan die over) */
+.form__honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.form button[type="submit"] {
+    justify-self: start;
+}
+
+/* Meldingen */
+.alert {
+    padding: var(--space-3) var(--space-4);
+    border: 1px solid;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+}
+
+.alert--success {
+    color: var(--color-success);
+    background: rgb(74 222 128 / 0.08);
+}
+
+.alert--error {
+    color: var(--color-danger);
+    background: rgb(248 113 113 / 0.08);
+}

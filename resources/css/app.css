@@ -13,9 +13,11 @@
 @import './components/buttons.css';
 @import './components/badges.css';
 @import './components/cards.css';
+@import './components/forms.css';
 
 @import './sections/hero.css';
 @import './sections/about.css';
 @import './sections/skills.css';
 @import './sections/project-detail.css';
 @import './sections/github.css';
+@import './sections/contact.css';

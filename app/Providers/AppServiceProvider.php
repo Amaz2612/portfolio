@@ -3,8 +3,11 @@
 namespace App\Providers;
 
 use App\Services\GitHub\GitHubService;
+use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -26,5 +29,18 @@ class AppServiceProvider extends ServiceProvider
 
         // Tijdens ontwikkelen streng zijn: waarschuwt o.a. voor N+1-queries (lazy loading).
         Model::shouldBeStrict(! $this->app->isProduction());
+
+        $this->configureRateLimiting();
+    }
+
+    private function configureRateLimiting(): void
+    {
+        // Contactformulier: max. 5 verzendpogingen per uur per IP-adres.
+        // In plaats van een kale 429-pagina krijgt de bezoeker een nette melding bij het formulier.
+        RateLimiter::for('contact', fn (Request $request) => Limit::perHour(5)
+            ->by($request->ip())
+            ->response(fn () => redirect()->to(url()->previous().'#contact')
+                ->withInput()
+                ->withErrors(['form' => __('site.contact.too_many')])));
     }
 }
