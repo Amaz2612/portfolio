@@ -1,59 +1,158 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Portfolio – Zakaria
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Mijn persoonlijke portfoliowebsite. Ik ben mbo-4 student **Software Development** en zoek een stageplek (BPV). Op deze site laat ik zien wat ik kan: mijn projecten, mijn skills en mijn openbare code op GitHub.
 
-## About Laravel
+![Screenshot van de homepage](docs/screenshot.png)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Functionaliteit
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- **One-pager** met hero, over mij, skills, projecten, GitHub-repo's en contact
+- **Projectpagina's** (`/projecten/{slug}`) met probleem, oplossing, wat ik geleerd heb en screenshots
+- **GitHub-integratie**: mijn openbare repo's worden opgehaald via de GitHub REST API en een uur gecachet. Is de API niet bereikbaar, dan zie je een nette fallback in plaats van een foutmelding.
+- **Contactformulier** met server-side validatie, CSRF-bescherming, honeypot en rate limiting (max. 5 per uur per IP). Berichten worden opgeslagen en per e-mail doorgestuurd.
+- **Beheer** (`/admin`): projecten toevoegen, bewerken en verwijderen (inclusief screenshot-upload) en contactberichten lezen
+- **Cv-download** via `/cv`
+- **Licht/donker thema** (keuze wordt onthouden), subtiele scroll-animaties met respect voor `prefers-reduced-motion`
+- **Toegankelijk en responsive**: semantische HTML, skip-link, focus-states, toetsenbordnavigatie, mobile-first CSS
+- **SEO**: title en meta description per pagina, Open Graph-tags, `sitemap.xml` en `robots.txt`
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Gebruikte technieken
 
-## Learning Laravel
+| Onderdeel  | Techniek                                                                    |
+| ---------- | --------------------------------------------------------------------------- |
+| Back-end   | PHP 8.2+, Laravel 12 (Eloquent, Form Requests, Mail, Cache, HTTP-client)    |
+| Front-end  | Blade-templates, eigen CSS (custom properties, grid/flexbox), vanilla JS (ES-modules) |
+| Database   | SQLite                                                                      |
+| Build      | Vite                                                                        |
+| Tests      | PHPUnit feature-tests, `Http::fake()`, `Mail::fake()`, `Storage::fake()`    |
+| Codestijl  | Laravel Pint                                                                |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+Bewust **geen** CSS-framework (Tailwind/Bootstrap) en **geen** JS-framework: alles is zelf geschreven, zodat de code laat zien wat ik zelf beheers.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Projectstructuur
 
-## Laravel Sponsors
+```
+app/
+├── Enums/ProjectRole.php              # Solo/Team
+├── Http/
+│   ├── Controllers/                   # publieke controllers
+│   │   └── Admin/                     # beheer: auth, projecten, berichten
+│   └── Requests/                      # validatie (ContactRequest, Admin/ProjectRequest, Admin/LoginRequest)
+├── Mail/ContactMessageReceived.php
+├── Models/                            # Project, ProjectScreenshot, ContactMessage, User
+└── Services/GitHub/                   # GitHubService + Repository (API-koppeling)
+config/portfolio.php                   # persoonlijke instellingen (uit .env)
+lang/nl/                               # ALLE teksten van de site (site.php, admin.php, validation.php)
+resources/
+├── css/                               # tokens, base, components, sections, admin
+├── js/modules/                        # nav, theme, reveal, confirm
+└── views/
+    ├── components/                    # layouts, project-card, form-field, icon, prose
+    ├── sections/                      # secties van de homepage
+    ├── projects/show.blade.php
+    └── admin/
+tests/Feature/                         # feature-tests
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## Installatie (lokaal)
 
-### Premium Partners
+Benodigd: PHP 8.2+ (met de extensies `pdo_sqlite`, `mbstring`, `openssl`, `fileinfo`), Composer en Node.js 20+.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+git clone https://github.com/Amaz2612/portfolio.git
+cd portfolio
 
-## Contributing
+composer install
+npm install
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+cp .env.example .env          # Windows (cmd): copy .env.example .env
+php artisan key:generate
+```
 
-## Code of Conduct
+Vul in `.env` minimaal deze waarden in:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```dotenv
+CONTACT_EMAIL=jouw@email.nl
+GITHUB_USERNAME=jouw-github-naam
+ADMIN_EMAIL=jouw@email.nl
+ADMIN_PASSWORD=een-sterk-wachtwoord
+```
 
-## Security Vulnerabilities
+Maak daarna de database aan, vul hem met de projecten en het admin-account, en bouw de assets:
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+php artisan migrate --seed    # maakt database/database.sqlite aan als die nog niet bestaat
+php artisan storage:link      # maakt geüploade screenshots en het cv publiek bereikbaar
+npm run build                 # of `npm run dev` tijdens het ontwikkelen
+php artisan serve
+```
 
-## License
+Open http://127.0.0.1:8000. Het beheer vind je op http://127.0.0.1:8000/admin.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+E-mails worden in development niet echt verstuurd: met `MAIL_MAILER=log` komen ze in `storage/logs/laravel.log`.
+
+### Tests draaien
+
+```bash
+php artisan test
+```
+
+De tests gebruiken een SQLite-database in het geheugen en doen nooit echte requests naar GitHub (`Http::preventStrayRequests()`).
+
+## Teksten aanpassen
+
+- **Teksten van de site** staan in [`lang/nl/site.php`](lang/nl/site.php): hero, over mij, skills, contact, enz.
+- **Persoonlijke gegevens** (naam, e-mail, LinkedIn, GitHub) staan in `.env` en worden gelezen via [`config/portfolio.php`](config/portfolio.php).
+- **Projecten** beheer je via `/admin`. De beginprojecten staan in [`database/seeders/ProjectSeeder.php`](database/seeders/ProjectSeeder.php).
+- **Cv**: vervang `storage/app/public/cv.pdf` door je eigen cv.
+
+## Deployment
+
+De site draait op elke host met PHP 8.2+ (bijv. een VPS, Laravel Forge, Ploi of shared hosting met SSH).
+
+1. Zet de code op de server (bijv. `git clone`) en wijs de **document root naar de map `public/`**.
+2. Installeer de dependencies en bouw de assets:
+   ```bash
+   composer install --no-dev --optimize-autoloader
+   npm ci && npm run build      # of bouw lokaal en upload public/build
+   ```
+3. Maak `.env` aan op basis van `.env.example` en zet in elk geval:
+   ```dotenv
+   APP_ENV=production
+   APP_DEBUG=false
+   APP_URL=https://jouwdomein.nl
+   MAIL_MAILER=smtp              # plus MAIL_HOST, MAIL_PORT, MAIL_USERNAME, MAIL_PASSWORD
+   MAIL_FROM_ADDRESS=noreply@jouwdomein.nl
+   ```
+4. Eenmalig:
+   ```bash
+   php artisan key:generate
+   php artisan migrate --seed --force
+   php artisan storage:link
+   ```
+5. Bij elke deploy:
+   ```bash
+   php artisan migrate --force
+   php artisan optimize          # cachet config, routes en views
+   ```
+6. Zorg dat de webserver kan schrijven in `storage/`, `bootstrap/cache/` en `database/` (SQLite heeft schrijfrechten op de map nodig, niet alleen op het bestand).
+
+> Let op: na `php artisan optimize` worden wijzigingen in `.env` pas actief na nog een keer `php artisan optimize` (of `php artisan optimize:clear`).
+
+## Nog in te vullen
+
+Deze placeholders moet ik nog aanpassen:
+
+- [ ] `LINKEDIN_URL` in `.env` (de LinkedIn-link verschijnt automatisch zodra hij is ingevuld)
+- [ ] Beschikbaarheid in `lang/nl/site.php` → `about.facts.availability` (nu `[Vanaf maand jaar, X dagen per week]`)
+- [ ] Talen en niveaus controleren in `lang/nl/site.php` → `about.facts.languages`
+- [ ] `storage/app/public/cv.pdf` vervangen door mijn echte cv
+- [ ] Repository `portfolio` aanmaken op GitHub (de seeder linkt naar `github.com/Amaz2612/portfolio`), of de link aanpassen in het beheer
+- [ ] Projectteksten in het beheer nalopen, met name de technieken van Formulierensysteem Digikrachtig
+- [ ] Screenshots van mijn projecten uploaden via `/admin`
+- [ ] Beschrijvingen toevoegen aan mijn repo's op GitHub (die worden in de GitHub-sectie getoond)
+- [ ] SMTP-gegevens instellen voor productie
+
+## Licentie
+
+De code is vrij te bekijken. De teksten en afbeeldingen zijn van mij en mogen niet zonder toestemming hergebruikt worden.
