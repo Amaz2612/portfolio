@@ -24,6 +24,7 @@ class HomeController extends Controller
             'projectFilter' => ProjectStatus::tryFrom((string) $request->query('status')),
             'repositories' => $github->repositories(),
             'githubProfileUrl' => $github->profileUrl(),
+            'cvAvailable' => CvController::exists(),
         ]);
     }
 }

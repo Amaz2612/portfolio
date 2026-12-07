@@ -36,6 +36,8 @@ class AdminAccessTest extends TestCase
             'nieuw project' => ['get', '/admin/projecten/nieuw'],
             'opslaan' => ['post', '/admin/projecten'],
             'berichten' => ['get', '/admin/berichten'],
+            'cv' => ['get', '/admin/cv'],
+            'cv uploaden' => ['put', '/admin/cv'],
         ];
     }
 
@@ -178,6 +180,48 @@ class AdminAccessTest extends TestCase
                 'status' => 'afgerond',
             ])
             ->assertSessionHasErrors('problem');
+    }
+
+    public function test_admin_can_replace_the_cv(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.cv.edit'))
+            ->assertOk();
+
+        $pdf = UploadedFile::fake()->createWithContent('mijn-nieuwe-cv.pdf', "%PDF-1.4\n%nieuw cv\n");
+
+        $this->put(route('admin.cv.update'), ['cv' => $pdf])
+            ->assertSessionHasNoErrors()
+            ->assertRedirect(route('admin.cv.edit'));
+
+        // Altijd onder dezelfde naam opgeslagen, ongeacht de naam van het geüploade bestand.
+        Storage::disk('public')->assertExists('cv/CV_Zakaria_Amazian.pdf');
+        $this->assertStringContainsString('nieuw cv', Storage::disk('public')->get('cv/CV_Zakaria_Amazian.pdf'));
+    }
+
+    public function test_cv_page_shows_the_current_cv(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('cv/CV_Zakaria_Amazian.pdf', str_repeat('x', 2048));
+
+        $this->actingAs(User::factory()->create())
+            ->get(route('admin.cv.edit'))
+            ->assertOk()
+            ->assertSee('Huidig cv: 2 KB')
+            ->assertSee(route('cv.show'));
+    }
+
+    public function test_cv_upload_only_accepts_pdf(): void
+    {
+        Storage::fake('public');
+
+        $this->actingAs(User::factory()->create())
+            ->put(route('admin.cv.update'), ['cv' => $this->fakePng('cv.png')])
+            ->assertSessionHasErrors('cv');
+
+        Storage::disk('public')->assertMissing('cv/CV_Zakaria_Amazian.pdf');
     }
 
     public function test_reading_a_message_marks_it_as_read(): void

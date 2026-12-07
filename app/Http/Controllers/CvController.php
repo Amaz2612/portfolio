@@ -5,20 +5,41 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Storage;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
+/**
+ * Het cv (PDF) downloaden of in de browser bekijken.
+ * Het bestand staat op de 'public' disk (zie config/portfolio.php) en is te vervangen via /admin/cv.
+ */
 class CvController extends Controller
 {
-    /** Pad van het cv op de 'public' disk (storage/app/public/cv.pdf). */
-    private const CV_PATH = 'cv.pdf';
-
-    /**
-     * Biedt het cv aan als download. Vervang storage/app/public/cv.pdf door je eigen cv.
-     */
-    public function __invoke(): StreamedResponse
+    /** Downloaden als CV_Zakaria_Amazian.pdf. */
+    public function download(): StreamedResponse
     {
-        abort_unless(Storage::disk('public')->exists(self::CV_PATH), 404);
+        return $this->respond('attachment');
+    }
 
-        $filename = 'CV-'.str(config('portfolio.name'))->slug().'.pdf';
+    /** Openen in de browser (inline), bijvoorbeeld in een nieuw tabblad. */
+    public function show(): StreamedResponse
+    {
+        return $this->respond('inline');
+    }
 
-        return Storage::disk('public')->download(self::CV_PATH, $filename);
+    private function respond(string $disposition): StreamedResponse
+    {
+        $path = config('portfolio.cv.path');
+
+        abort_unless(Storage::disk('public')->exists($path), 404);
+
+        return Storage::disk('public')->response(
+            $path,
+            config('portfolio.cv.filename'),
+            ['Content-Type' => 'application/pdf'],
+            $disposition,
+        );
+    }
+
+    /** Of er een cv is, zodat de knoppen alleen getoond worden als het bestand bestaat. */
+    public static function exists(): bool
+    {
+        return Storage::disk('public')->exists(config('portfolio.cv.path'));
     }
 }

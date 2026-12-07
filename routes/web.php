@@ -16,7 +16,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
 Route::get('/projecten/{project:slug}', [ProjectController::class, 'show'])->name('projects.show');
-Route::get('/cv', CvController::class)->name('cv.download');
+Route::get('/cv', [CvController::class, 'download'])->name('cv.download');
+Route::get('/cv/bekijken', [CvController::class, 'show'])->name('cv.show');
 Route::get('/sitemap.xml', [SeoController::class, 'sitemap'])->name('sitemap');
 Route::get('/robots.txt', [SeoController::class, 'robots'])->name('robots');
 
@@ -52,5 +53,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
             ->only(['index', 'show', 'destroy'])
             ->parameters(['berichten' => 'message'])
             ->names('messages');
+
+        Route::get('cv', [Admin\CvController::class, 'edit'])->name('cv.edit');
+        Route::put('cv', [Admin\CvController::class, 'update'])->name('cv.update');
     });
 });

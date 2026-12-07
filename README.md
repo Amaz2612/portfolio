@@ -12,7 +12,7 @@ Mijn persoonlijke portfoliowebsite. Ik ben mbo-4 student **Software Development*
 - **GitHub-integratie**: mijn openbare repo's worden opgehaald via de GitHub REST API en een uur gecachet. Is de API niet bereikbaar, dan zie je een nette fallback in plaats van een foutmelding.
 - **Contactformulier** met server-side validatie, CSRF-bescherming, honeypot en rate limiting (max. 5 per uur per IP). Berichten worden opgeslagen en per e-mail doorgestuurd.
 - **Beheer** (`/admin`): projecten toevoegen, bewerken en verwijderen (inclusief screenshot-upload) en contactberichten lezen
-- **Cv-download** via `/cv`
+- **Cv** downloaden via `/cv` (als `CV_Zakaria_Amazian.pdf`) of bekijken in de browser via `/cv/bekijken`; vervangen via `/admin/cv`
 - **Licht/donker thema** (keuze wordt onthouden), subtiele scroll-animaties met respect voor `prefers-reduced-motion`
 - **Toegankelijk en responsive**: semantische HTML, skip-link, focus-states, toetsenbordnavigatie, mobile-first CSS
 - **SEO**: title en meta description per pagina, Open Graph-tags, `sitemap.xml` en `robots.txt`
@@ -105,7 +105,7 @@ De tests gebruiken een SQLite-database in het geheugen en doen nooit echte reque
 - **Teksten van de site** staan in [`lang/nl/site.php`](lang/nl/site.php): hero, over mij, skills, contact, enz.
 - **Persoonlijke gegevens** (naam, e-mail, LinkedIn, GitHub) staan in `.env` en worden gelezen via [`config/portfolio.php`](config/portfolio.php).
 - **Projecten** beheer je via `/admin`. De beginprojecten staan in [`database/seeders/ProjectSeeder.php`](database/seeders/ProjectSeeder.php).
-- **Cv**: vervang `storage/app/public/cv.pdf` door je eigen cv.
+- **Cv**: upload een nieuwe PDF via `/admin/cv`. Het bestand staat in `storage/app/public/cv/CV_Zakaria_Amazian.pdf` en wordt bewust **niet** meegecommit (er staan contactgegevens in). Upload het cv na een deploy dus opnieuw via het beheer; zolang er geen cv is, worden de cv-knoppen niet getoond.
 
 ## Deployment
 
@@ -147,7 +147,6 @@ Deze placeholders moet ik nog aanpassen:
 - [ ] `LINKEDIN_URL` in `.env` (de LinkedIn-link verschijnt automatisch zodra hij is ingevuld)
 - [ ] Beschikbaarheid in `lang/nl/site.php` → `about.facts.availability` (nu `[Vanaf maand jaar, X dagen per week]`)
 - [ ] Talen en niveaus controleren in `lang/nl/site.php` → `about.facts.languages`
-- [ ] `storage/app/public/cv.pdf` vervangen door mijn echte cv
 - [ ] Repository `portfolio` aanmaken op GitHub (de seeder linkt naar `github.com/Amaz2612/portfolio`), of de link aanpassen in het beheer
 - [ ] Repository `film-beheer-app` openbaar maken op GitHub (de link geeft nu een 404), of de link aanpassen in het beheer
 - [ ] Projectteksten in het beheer nalopen, met name de technieken van Formulierensysteem Digikrachtig en de rol bij Film Beheer App

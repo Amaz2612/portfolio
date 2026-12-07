@@ -12,8 +12,21 @@ return [
     'nav' => [
         'projects' => 'Projecten',
         'messages' => 'Berichten',
+        'cv' => 'Cv',
         'view_site' => 'Bekijk site',
         'logout' => 'Uitloggen',
+    ],
+
+    'cv' => [
+        'title' => 'Cv',
+        'view' => 'Bekijk huidig cv',
+        'current' => 'Huidig cv: :size, laatst gewijzigd op :date.',
+        'missing' => 'Er staat nog geen cv online. De knoppen "Download CV" en "Bekijk CV" zijn verborgen tot je er een uploadt.',
+        'replace' => 'Cv vervangen',
+        'field' => 'Nieuw cv',
+        'hint' => 'alleen PDF, max. 5 MB',
+        'save' => 'Uploaden',
+        'updated' => 'Het cv is vervangen.',
     ],
 
     'auth' => [

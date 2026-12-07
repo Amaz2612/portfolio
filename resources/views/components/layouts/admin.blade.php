@@ -41,6 +41,11 @@
                                 @endif
                             </a>
                         </li>
+                        <li>
+                            <a href="{{ route('admin.cv.edit') }}" @class(['admin-nav__link', 'is-active' => request()->routeIs('admin.cv.*')]) @if (request()->routeIs('admin.cv.*')) aria-current="page" @endif>
+                                {{ __('admin.nav.cv') }}
+                            </a>
+                        </li>
                         <li><a href="{{ route('home') }}" class="admin-nav__link">{{ __('admin.nav.view_site') }}</a></li>
                         <li>
                             <form method="POST" action="{{ route('admin.logout') }}">

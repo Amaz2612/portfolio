@@ -19,6 +19,7 @@ return [
     ],
 
     'skip_link' => 'Ga naar de inhoud',
+    'new_tab' => 'opent in een nieuw tabblad',
 
     'nav' => [
         'label' => 'Hoofdnavigatie',
@@ -44,6 +45,7 @@ return [
         'cta_projects' => 'Bekijk projecten',
         'cta_github' => 'GitHub',
         'cta_cv' => 'Download CV',
+        'cta_cv_view' => 'Bekijk CV',
         'available' => 'Beschikbaar voor stage',
     ],
 

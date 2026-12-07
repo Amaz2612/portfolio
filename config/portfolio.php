@@ -19,6 +19,12 @@ return [
 
     'linkedin_url' => env('LINKEDIN_URL'),
 
+    // Het cv staat op de 'public' disk en is te vervangen via /admin/cv.
+    'cv' => [
+        'path' => 'cv/CV_Zakaria_Amazian.pdf',
+        'filename' => 'CV_Zakaria_Amazian.pdf', // bestandsnaam bij downloaden
+    ],
+
     'github' => [
         'username' => env('GITHUB_USERNAME'),
         'profile_url' => 'https://github.com/'.env('GITHUB_USERNAME', 'GITHUB_USERNAME'),

@@ -4,7 +4,6 @@ namespace Tests\Feature;
 
 use App\Models\Project;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -42,21 +41,45 @@ class HomePageTest extends TestCase
             ->assertDontSee('Geheim Project');
     }
 
-    public function test_cv_can_be_downloaded(): void
+    public function test_cv_can_be_downloaded_with_its_own_filename(): void
     {
         Storage::fake('public');
-        Storage::disk('public')->put('cv.pdf', UploadedFile::fake()->create('cv.pdf', 10, 'application/pdf')->getContent());
+        Storage::disk('public')->put('cv/CV_Zakaria_Amazian.pdf', '%PDF-1.4 test');
 
         $this->get('/cv')
             ->assertOk()
-            ->assertDownload();
+            ->assertDownload('CV_Zakaria_Amazian.pdf');
     }
 
-    public function test_cv_returns_404_when_file_is_missing(): void
+    public function test_cv_can_be_viewed_in_the_browser(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('cv/CV_Zakaria_Amazian.pdf', '%PDF-1.4 test');
+
+        $response = $this->get('/cv/bekijken')->assertOk();
+
+        $this->assertStringStartsWith('inline', $response->headers->get('Content-Disposition'));
+        $this->assertSame('application/pdf', $response->headers->get('Content-Type'));
+    }
+
+    public function test_cv_buttons_are_shown_when_cv_exists(): void
+    {
+        Storage::fake('public');
+        Storage::disk('public')->put('cv/CV_Zakaria_Amazian.pdf', '%PDF-1.4 test');
+
+        $this->get('/')
+            ->assertSee(route('cv.download'))
+            ->assertSee(route('cv.show'))
+            ->assertSee('Bekijk CV');
+    }
+
+    public function test_cv_returns_404_and_buttons_are_hidden_when_file_is_missing(): void
     {
         Storage::fake('public');
 
         $this->get('/cv')->assertNotFound();
+        $this->get('/cv/bekijken')->assertNotFound();
+        $this->get('/')->assertDontSee('Bekijk CV');
     }
 
     public function test_sitemap_lists_published_projects(): void

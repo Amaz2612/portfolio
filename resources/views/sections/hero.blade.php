@@ -22,10 +22,17 @@
                     <x-icon name="github" />
                     {{ __('site.hero.cta_github') }}
                 </a>
-                <a href="{{ route('cv.download') }}" class="btn btn--ghost">
-                    <x-icon name="download" />
-                    {{ __('site.hero.cta_cv') }}
-                </a>
+                {{-- Cv-knoppen alleen tonen als er een cv is geüpload. --}}
+                @if ($cvAvailable)
+                    <a href="{{ route('cv.download') }}" class="btn btn--ghost" download>
+                        <x-icon name="download" />
+                        {{ __('site.hero.cta_cv') }}
+                    </a>
+                    <a href="{{ route('cv.show') }}" class="btn btn--ghost" target="_blank" rel="noopener">
+                        <x-icon name="external" />
+                        {{ __('site.hero.cta_cv_view') }}<span class="visually-hidden"> ({{ __('site.new_tab') }})</span>
+                    </a>
+                @endif
             </div>
         </div>
 

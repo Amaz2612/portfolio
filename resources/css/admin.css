@@ -305,3 +305,8 @@
     color: var(--color-text-muted);
     opacity: 0.6;
 }
+
+/* Korte toelichting boven een formulier */
+.admin-intro {
+    margin-bottom: var(--space-6);
+}
