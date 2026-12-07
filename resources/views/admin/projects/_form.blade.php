@@ -34,6 +34,7 @@
         </div>
         <x-form.field name="role_note" :label="__('admin.projects.fields.role_note')" :value="$project->role_note" :hint="__('admin.projects.fields.role_note_hint')" />
     </div>
+    <x-form.field name="badge" :label="__('admin.projects.fields.badge')" :value="$project->badge" :hint="__('admin.projects.fields.badge_hint')" />
 </fieldset>
 
 <fieldset class="admin-form__group">

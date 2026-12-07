@@ -24,6 +24,7 @@ class Project extends Model
         'tech',
         'role',
         'role_note',
+        'badge',
         'github_url',
         'demo_url',
         'sort_order',

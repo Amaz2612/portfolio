@@ -34,9 +34,17 @@ class ProjectPageTest extends TestCase
     {
         $this->seed(ProjectSeeder::class);
 
-        foreach (['quotevault', 'formulierensysteem-digikrachtig', 'portfoliowebsite'] as $slug) {
+        foreach (['quotevault', 'formulierensysteem-digikrachtig', 'portfoliowebsite', 'film-beheer-app'] as $slug) {
             $this->get("/projecten/{$slug}")->assertOk();
         }
+    }
+
+    public function test_badge_is_shown_on_card_and_detail_page(): void
+    {
+        Project::factory()->create(['slug' => 'film-beheer-app', 'badge' => 'Verdiepingsopdracht']);
+
+        $this->get('/')->assertOk()->assertSee('Verdiepingsopdracht');
+        $this->get('/projecten/film-beheer-app')->assertOk()->assertSee('Verdiepingsopdracht');
     }
 
     public function test_unpublished_project_is_not_found(): void

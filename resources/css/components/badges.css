@@ -28,3 +28,13 @@
     background: var(--color-accent-soft);
     border-color: transparent;
 }
+
+/* Opvallend label, bijv. "Verdiepingsopdracht" */
+.badge--highlight {
+    padding: 0.125rem var(--space-3);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--color-accent);
+    background: transparent;
+    border-color: var(--color-accent);
+}

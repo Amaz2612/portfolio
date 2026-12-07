@@ -61,6 +61,8 @@ return [
             'role' => 'Rol',
             'role_note' => 'Toelichting rol',
             'role_note_hint' => 'bijv. "Samen met een medestudent"',
+            'badge' => 'Label',
+            'badge_hint' => 'optioneel, bijv. "Verdiepingsopdracht" (zichtbaar op de projectkaart)',
             'github_url' => 'GitHub-link',
             'demo_url' => 'Live demo-link',
             'sort_order' => 'Volgorde',

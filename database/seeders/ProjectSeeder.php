@@ -56,6 +56,20 @@ class ProjectSeeder extends Seeder
                 'github_url' => $github.'/portfolio',
                 'sort_order' => 3,
             ],
+            [
+                'title' => 'Film Beheer App',
+                'slug' => 'film-beheer-app',
+                'summary' => 'Webapp in Python en Flask om films toe te voegen, te bewerken, te zoeken en te verwijderen, met tests via GitHub Actions.',
+                'problem' => 'Voor de verdiepingsopdracht Software Development in Python moest ik een webapplicatie bouwen waarmee gebruikers een filmcollectie kunnen beheren. De app moest invoer betrouwbaar controleren en de code moest goed testbaar zijn.',
+                'solution' => "Een Flask-webapp met Jinja2-templates waarin je films kunt toevoegen, bewerken, zoeken en verwijderen. De gegevens worden opgeslagen in een JSON-bestand.\n\nEen Film-class bevat de gegevens van een film, en de opslag zit in een aparte laag, zodat de rest van de app niet hoeft te weten hoe de data wordt bewaard. Alle invoer wordt server-side gevalideerd. Tests met pytest draaien automatisch via GitHub Actions bij elke push.",
+                'learnings' => 'Ik heb geleerd hoe je een webapp bouwt met Flask en Jinja2, en hoe je met OOP de logica scheidt van de opslag. Daarnaast heb ik geoefend met server-side validatie, het schrijven van tests met pytest en het automatisch draaien van die tests met GitHub Actions (CI).',
+                'tech' => ['Python', 'Flask', 'Jinja2', 'JSON', 'OOP', 'pytest', 'GitHub Actions'],
+                'role' => ProjectRole::Solo,
+                'role_note' => 'Individuele schoolopdracht',
+                'badge' => 'Verdiepingsopdracht',
+                'github_url' => $github.'/film-beheer-app',
+                'sort_order' => 4,
+            ],
         ];
 
         foreach ($projects as $project) {

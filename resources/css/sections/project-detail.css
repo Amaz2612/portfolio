@@ -20,6 +20,13 @@
     height: 1rem;
 }
 
+/* Eigen regel boven de titel (de terug-link ervoor is inline) */
+.project-detail__badge {
+    display: flex;
+    width: fit-content;
+    margin-bottom: var(--space-3);
+}
+
 .project-detail__title {
     font-size: var(--fs-3xl);
 }

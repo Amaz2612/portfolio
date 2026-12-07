@@ -10,6 +10,9 @@
             <x-icon :name="$project->role->icon()" />
             {{ $project->role->label() }}
         </span>
+        @if ($project->badge)
+            <span class="badge badge--highlight">{{ $project->badge }}</span>
+        @endif
     </div>
 
     <h3 class="project-card__title">

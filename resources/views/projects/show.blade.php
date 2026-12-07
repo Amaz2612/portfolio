@@ -12,6 +12,9 @@
                     {{ __('site.projects.back') }}
                 </a>
 
+                @if ($project->badge)
+                    <p class="badge badge--highlight project-detail__badge">{{ $project->badge }}</p>
+                @endif
                 <h1 class="project-detail__title">{{ $project->title }}</h1>
                 <p class="project-detail__summary">{{ $project->summary }}</p>
 
