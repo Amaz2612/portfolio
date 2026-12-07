@@ -152,7 +152,7 @@ Deze placeholders moet ik nog aanpassen:
 - [ ] Repository `film-beheer-app` openbaar maken op GitHub (de link geeft nu een 404), of de link aanpassen in het beheer
 - [ ] Projectteksten in het beheer nalopen, met name de technieken van Formulierensysteem Digikrachtig en de rol bij Film Beheer App
 - [ ] Screenshots van mijn projecten uploaden via `/admin`
-- [ ] Projecten in ontwikkeling invullen via `/admin`: de namen `[NAAM LARAVEL-PROJECT]` en `[NAAM POSTMAN-PROJECT]`, de omschrijvingen (`[PLACEHOLDER: ...]`) en de verwachte oplevering (`[MAAND JAAR]`). Zodra er een repository is, de GitHub-link invullen.
+- [ ] Projecten in ontwikkeling invullen via `/admin`: de namen `[NAAM LARAVEL-PROJECT]` en `[NAAM POSTMAN-PROJECT]`, de omschrijvingen (`[PLACEHOLDER: ...]`). Zodra er een repository is, de GitHub-link invullen.
 - [ ] De skills in de groep "Concepten" controleren in `lang/nl/site.php`
 - [ ] Beschrijvingen toevoegen aan mijn repo's op GitHub (die worden in de GitHub-sectie getoond)
 - [ ] SMTP-gegevens instellen voor productie

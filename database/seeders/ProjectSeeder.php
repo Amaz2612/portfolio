@@ -96,7 +96,7 @@ class ProjectSeeder extends Seeder
                 'badge' => null,
                 'status' => ProjectStatus::InDevelopment,
                 'progress' => null, // wordt berekend uit de roadmap
-                'verwachte_oplevering' => '[MAAND JAAR]',
+                'verwachte_oplevering' => 'Januari 2027',
                 'roadmap' => [
                     ['taak' => 'Database-ontwerp en migrations', 'klaar' => true],
                     ['taak' => 'Models en relaties met Eloquent', 'klaar' => false],
@@ -119,8 +119,8 @@ class ProjectSeeder extends Seeder
                 'role_note' => null,
                 'badge' => null,
                 'status' => ProjectStatus::InDevelopment,
-                'progress' => null,
-                'verwachte_oplevering' => '[MAAND JAAR]',
+                'progress' => 42, // handmatig ingesteld (anders berekend uit de roadmap)
+                'verwachte_oplevering' => 'Januari 2027',
                 'roadmap' => [
                     ['taak' => 'Endpoints in kaart brengen', 'klaar' => true],
                     ['taak' => 'Postman-collection met alle requests', 'klaar' => false],
