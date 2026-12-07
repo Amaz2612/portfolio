@@ -21,6 +21,7 @@ return [
 
     'github' => [
         'username' => env('GITHUB_USERNAME'),
+        'profile_url' => 'https://github.com/'.env('GITHUB_USERNAME', 'GITHUB_USERNAME'),
         // Optioneel: een token verhoogt de API-limiet van 60 naar 5000 requests per uur.
         'token' => env('GITHUB_TOKEN'),
         // Hoe lang de repo-lijst in de cache blijft (in seconden).

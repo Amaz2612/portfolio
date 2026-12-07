@@ -1,7 +1,6 @@
+{{-- Homepage: elke sectie staat in een eigen partial in resources/views/sections. --}}
 <x-layouts.app>
-    <section class="section">
-        <div class="container">
-            <h1>{{ config('portfolio.name') }}</h1>
-        </div>
-    </section>
+    @include('sections.hero')
+    @include('sections.about')
+    @include('sections.skills')
 </x-layouts.app>

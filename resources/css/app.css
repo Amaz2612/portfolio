@@ -11,3 +11,8 @@
 @import './components/header.css';
 @import './components/footer.css';
 @import './components/buttons.css';
+@import './components/badges.css';
+
+@import './sections/hero.css';
+@import './sections/about.css';
+@import './sections/skills.css';
