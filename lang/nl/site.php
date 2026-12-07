@@ -56,14 +56,11 @@ return [
         'eyebrow' => '01 — Over mij',
         'title' => 'Over mij',
         'text' => [
-            'Ik ben Zakaria, student Software Development op het mbo (niveau 4). Wat begon met nieuwsgierigheid naar hoe websites werken, is uitgegroeid tot een opleiding waarin ik elke dag bezig ben met programmeren.',
-            'Ik werk het liefst aan de achterkant van webapplicaties: data opslaan, logica schrijven en zorgen dat alles veilig en betrouwbaar werkt. Tegelijk vind ik het belangrijk dat het eindresultaat er strak uitziet en prettig werkt voor de gebruiker.',
+            'Ik ben student Software Development aan ROC Rivor in Tiel en zoek een stageplek waar ik mijn programmeervaardigheden verder kan ontwikkelen en kan leren hoe software in een professionele werkomgeving wordt gebouwd. Ik heb ervaring opgedaan met HTML, CSS en JavaScript en heb daarnaast gewerkt aan schoolprojecten met PHP, Laravel en Python. Ik ben leergierig, werk graag aan praktische opdrachten en vind het belangrijk om nette, begrijpelijke code te schrijven.',
         ],
+        'personal_skills_title' => 'Persoonlijke vaardigheden',
+        'personal_skills' => ['Leergierig', 'Nauwkeurig en gestructureerd', 'Goed in samenwerken', 'Open voor feedback', 'Betrouwbaar'],
         'facts' => [
-            'education' => [
-                'label' => 'Opleiding',
-                'value' => 'Software Development, mbo niveau 4',
-            ],
             'internship' => [
                 'label' => 'Ik zoek',
                 'value' => 'Een BPV-stage als (junior) webdeveloper, bij voorkeur met PHP/Laravel of JavaScript',
@@ -74,7 +71,43 @@ return [
             ],
             'languages' => [
                 'label' => 'Talen',
-                'value' => 'Nederlands (moedertaal), Darija (moedertaal), Engels (basis), Frans (basis)',
+                'value' => 'Nederlands (vloeiend), Engels (vloeiend), Marokkaans Arabisch (vloeiend)',
+            ],
+            'interests' => [
+                'label' => 'Interesses',
+                'value' => 'Software en technologie, auto\'s, voetbal, kickboksen en krachttraining',
+            ],
+        ],
+
+        // Tijdlijnen: meest recent bovenaan
+        'education' => [
+            'title' => 'Opleiding',
+            'items' => [
+                ['title' => 'Software Development (mbo 4)', 'place' => 'ROC Rivor, Tiel', 'period' => 'Lopend'],
+                ['title' => 'VMBO-TL', 'place' => 'Lingecollege, Tiel', 'period' => '2018 – 2023'],
+            ],
+        ],
+        'experience' => [
+            'title' => 'Werkervaring',
+            'items' => [
+                [
+                    'title' => 'Magazijnmedewerker',
+                    'place' => 'Picnic',
+                    'period' => 'Mei [JAAR] – heden',
+                    'text' => 'Nauwkeurig werken volgens vaste procedures, inclusief kwaliteitscontrole.',
+                ],
+                [
+                    'title' => 'Vakkenvuller',
+                    'place' => 'Jumbo',
+                    'period' => 'Feb 2023 – mei 2023',
+                    'text' => 'Klanten helpen en zelfstandig werken.',
+                ],
+                [
+                    'title' => 'Pizzabakker',
+                    'place' => 'New York Pizza',
+                    'period' => 'Nov 2021 – okt 2022',
+                    'text' => 'Georganiseerd werken onder tijdsdruk en samenwerken in een team.',
+                ],
             ],
         ],
     ],
@@ -90,15 +123,15 @@ return [
             ],
             [
                 'name' => 'Back-end',
-                'items' => ['PHP', 'Laravel', 'Python', 'SQL'],
+                'items' => ['PHP', 'Laravel', 'Python', 'Flask'],
             ],
             [
                 'name' => 'Concepten',
-                'items' => ['OOP', 'MVC', 'REST API', 'Responsive design'],
+                'items' => ['CRUD', 'MVC', 'REST API\'s', 'LocalStorage'],
             ],
             [
                 'name' => 'Tools',
-                'items' => ['Git', 'GitHub', 'Postman', 'Composer', 'npm'],
+                'items' => ['Git', 'GitHub', 'Postman'],
             ],
         ],
     ],
@@ -170,7 +203,7 @@ return [
         'submit' => 'Verstuur bericht',
         'success' => 'Bedankt voor je bericht! Ik neem zo snel mogelijk contact met je op.',
         'has_errors' => 'Controleer de gemarkeerde velden en probeer het opnieuw.',
-        'too_many' => 'Je hebt al een aantal berichten verstuurd. Probeer het over een uur opnieuw of mail me direct.',
+        'too_many' => 'Je hebt al een aantal berichten verstuurd. Probeer het over een uur opnieuw.',
     ],
 
     'footer' => [

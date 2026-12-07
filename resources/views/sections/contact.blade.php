@@ -7,13 +7,8 @@
                 <p class="section__intro">{{ __('site.contact.intro') }}</p>
             </header>
 
+            {{-- Bewust geen e-mailadres of telefoonnummer op de site (spambots): contact loopt via het formulier. --}}
             <ul class="contact__links" role="list">
-                <li>
-                    <a href="mailto:{{ config('portfolio.email') }}">
-                        <x-icon name="mail" />
-                        {{ config('portfolio.email') }}
-                    </a>
-                </li>
                 <li>
                     <a href="{{ config('portfolio.github.profile_url') }}" target="_blank" rel="noopener">
                         <x-icon name="github" />

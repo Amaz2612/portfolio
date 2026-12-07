@@ -15,6 +15,7 @@ return [
 
     'name' => env('PORTFOLIO_NAME', 'Zakaria Amazian'),
 
+    // Alleen de ontvanger van het contactformulier; wordt bewust nergens op de site getoond (spambots).
     'email' => env('CONTACT_EMAIL', 'jouw@email.nl'),
 
     'linkedin_url' => env('LINKEDIN_URL'),

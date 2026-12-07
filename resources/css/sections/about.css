@@ -39,13 +39,86 @@
     font-weight: 500;
 }
 
+.about__subtitle {
+    margin-top: var(--space-4);
+    font-size: var(--fs-lg);
+    color: var(--color-text);
+}
+
+/* --- Tijdlijnen: opleiding en werkervaring --- */
+.about__timelines {
+    display: grid;
+    gap: var(--space-8);
+}
+
+.about__timeline .about__subtitle {
+    margin-top: 0;
+    margin-bottom: var(--space-6);
+}
+
+/* Verticale lijn met een bolletje per item */
+.timeline {
+    display: grid;
+    gap: var(--space-6);
+    padding: 0;
+    list-style: none;
+    border-left: 2px solid var(--color-border);
+}
+
+.timeline__item {
+    position: relative;
+    padding-left: var(--space-6);
+}
+
+.timeline__item::before {
+    content: "";
+    position: absolute;
+    top: 0.35rem;
+    left: -7px; /* midden op de lijn van 2px */
+    width: 12px;
+    height: 12px;
+    background: var(--color-bg);
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+}
+
+.timeline__period {
+    font-family: var(--font-mono);
+    font-size: var(--fs-sm);
+    color: var(--color-accent);
+}
+
+.timeline__title {
+    margin-top: var(--space-1);
+    font-size: var(--fs-base);
+}
+
+.timeline__place {
+    font-weight: 400;
+    color: var(--color-text-muted);
+}
+
+.timeline__text {
+    margin-top: var(--space-1);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
+@media (min-width: 48rem) {
+    .about__timelines {
+        grid-template-columns: 1fr 1fr;
+        column-gap: var(--space-16);
+    }
+}
+
 @media (min-width: 64rem) {
     .about {
         grid-template-columns: 1.2fr 1fr;
         column-gap: var(--space-16);
     }
 
-    .about__header {
+    .about__header,
+    .about__timelines {
         grid-column: 1 / -1;
     }
 }

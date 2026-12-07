@@ -53,6 +53,26 @@ class HomePageTest extends TestCase
         $this->assertFileExists(public_path('images/profielfoto.jpg'));
     }
 
+    public function test_about_section_shows_cv_content(): void
+    {
+        $this->get('/')
+            ->assertSee('Ik ben student Software Development aan ROC Rivor in Tiel')
+            ->assertSeeInOrder(['Opleiding', 'Software Development (mbo 4)', '2018 – 2023', 'VMBO-TL'])
+            ->assertSeeInOrder(['Werkervaring', 'Magazijnmedewerker', 'Picnic', 'Vakkenvuller', 'Jumbo', 'Pizzabakker', 'New York Pizza'])
+            ->assertSee('Marokkaans Arabisch (vloeiend)')
+            ->assertSee('kickboksen')
+            ->assertSee('Open voor feedback');
+    }
+
+    public function test_email_address_and_phone_number_are_not_shown_on_the_site(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertDontSee(config('portfolio.email'))
+            ->assertDontSee('mailto:', false)
+            ->assertDontSee('41420027');
+    }
+
     public function test_cv_can_be_downloaded_with_its_own_filename(): void
     {
         Storage::fake('public');

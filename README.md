@@ -146,13 +146,12 @@ Deze placeholders moet ik nog aanpassen:
 
 - [ ] `LINKEDIN_URL` in `.env` (de LinkedIn-link verschijnt automatisch zodra hij is ingevuld)
 - [ ] Beschikbaarheid in `lang/nl/site.php` → `about.facts.availability` (nu `[Vanaf maand jaar, X dagen per week]`)
-- [ ] Talen en niveaus controleren in `lang/nl/site.php` → `about.facts.languages`
+- [ ] Startjaar bij Picnic in `lang/nl/site.php` → `about.experience` (nu `Mei [JAAR] – heden`)
 - [ ] Repository `portfolio` aanmaken op GitHub (de seeder linkt naar `github.com/Amaz2612/portfolio`), of de link aanpassen in het beheer
 - [ ] Repository `film-beheer-app` openbaar maken op GitHub (de link geeft nu een 404), of de link aanpassen in het beheer
 - [ ] Projectteksten in het beheer nalopen, met name de technieken van Formulierensysteem Digikrachtig en de rol bij Film Beheer App
 - [ ] Screenshots van mijn projecten uploaden via `/admin`
 - [ ] Projecten in ontwikkeling invullen via `/admin`: de omschrijvingen (`[PLACEHOLDER: ...]`). Zodra er een repository is, de GitHub-link invullen.
-- [ ] De skills in de groep "Concepten" controleren in `lang/nl/site.php`
 - [ ] Beschrijvingen toevoegen aan mijn repo's op GitHub (die worden in de GitHub-sectie getoond)
 - [ ] SMTP-gegevens instellen voor productie
 
