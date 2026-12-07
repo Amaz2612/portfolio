@@ -81,15 +81,19 @@ return [
         'groups' => [
             [
                 'name' => 'Front-end',
-                'items' => ['HTML', 'CSS', 'JavaScript (OOP/MVC)'],
+                'items' => ['HTML', 'CSS', 'JavaScript'],
             ],
             [
                 'name' => 'Back-end',
                 'items' => ['PHP', 'Laravel', 'Python', 'SQL'],
             ],
             [
+                'name' => 'Concepten',
+                'items' => ['OOP', 'MVC', 'REST API', 'Responsive design'],
+            ],
+            [
                 'name' => 'Tools',
-                'items' => ['Git', 'GitHub', 'Composer', 'npm'],
+                'items' => ['Git', 'GitHub', 'Postman', 'Composer', 'npm'],
             ],
         ],
     ],

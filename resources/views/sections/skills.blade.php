@@ -6,13 +6,23 @@
             <p class="section__intro">{{ __('site.skills.intro') }}</p>
         </header>
 
+        @php
+            // Skills die een eigen icoon krijgen (naam => icoon in <x-icon>).
+            $skillIcons = ['Git' => 'git', 'GitHub' => 'github'];
+        @endphp
+
         <div class="skills">
             @foreach (__('site.skills.groups') as $group)
                 <div class="skill-group" data-reveal>
                     <h3 class="skill-group__title">{{ $group['name'] }}</h3>
                     <ul class="badge-list" role="list">
                         @foreach ($group['items'] as $skill)
-                            <li class="badge">{{ $skill }}</li>
+                            <li class="badge">
+                                @isset($skillIcons[$skill])
+                                    <x-icon :name="$skillIcons[$skill]" />
+                                @endisset
+                                {{ $skill }}
+                            </li>
                         @endforeach
                     </ul>
                 </div>
