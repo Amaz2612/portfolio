@@ -22,3 +22,7 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# Losse bestanden die niet bij het project horen
+/GitHubDesktopSetup-x64.exe
+/quotevault.zip
