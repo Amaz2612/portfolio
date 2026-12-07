@@ -11,6 +11,10 @@
             </h1>
 
             <p class="hero__role">{{ __('site.hero.role') }}</p>
+            <ul class="hero__details" role="list">
+                <li><x-icon name="map-pin" /> {{ __('site.hero.location') }}</li>
+                <li><x-icon name="car" /> {{ __('site.hero.license') }}</li>
+            </ul>
             <p class="hero__pitch">{{ __('site.hero.pitch') }}</p>
 
             <div class="hero__actions">
@@ -36,21 +40,10 @@
             </div>
         </div>
 
-        {{-- Decoratief codeblok: puur visueel, daarom verborgen voor screenreaders. --}}
-        <div class="hero__code" aria-hidden="true">
-            <div class="code-window">
-                <div class="code-window__bar">
-                    <span></span><span></span><span></span>
-                    <span class="code-window__file">Student.php</span>
-                </div>
-<pre class="code-window__body"><code><span class="tok-var">$zakaria</span> = <span class="tok-kw">new</span> <span class="tok-class">Student</span>(
-    opleiding: <span class="tok-str">'Software Development'</span>,
-    niveau: <span class="tok-str">'mbo 4'</span>,
-    stack: [<span class="tok-str">'Laravel'</span>, <span class="tok-str">'PHP'</span>, <span class="tok-str">'JS'</span>],
-);
-
-<span class="tok-var">$zakaria</span>-><span class="tok-fn">zoekStage</span>(); <span class="tok-comment">// 👋</span></code></pre>
-            </div>
-        </div>
+        {{-- WebP voor moderne browsers, JPG als fallback. Vaste afmetingen voorkomen verspringen tijdens laden. --}}
+        <picture class="hero__photo">
+            <source srcset="{{ asset('images/profielfoto.webp') }}" type="image/webp">
+            <img src="{{ asset('images/profielfoto.jpg') }}" alt="{{ __('site.hero.photo_alt') }}" width="600" height="600" fetchpriority="high">
+        </picture>
     </div>
 </section>

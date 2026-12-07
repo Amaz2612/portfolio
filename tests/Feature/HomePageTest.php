@@ -41,6 +41,18 @@ class HomePageTest extends TestCase
             ->assertDontSee('Geheim Project');
     }
 
+    public function test_hero_shows_profile_photo_with_webp_and_jpg_fallback(): void
+    {
+        $this->get('/')
+            ->assertSee('Zakaria Amazian')
+            ->assertSee('Stagiair Software Development')
+            ->assertSee('<source srcset="'.asset('images/profielfoto.webp').'" type="image/webp">', false)
+            ->assertSee('src="'.asset('images/profielfoto.jpg').'" alt="Zakaria Amazian"', false);
+
+        $this->assertFileExists(public_path('images/profielfoto.webp'));
+        $this->assertFileExists(public_path('images/profielfoto.jpg'));
+    }
+
     public function test_cv_can_be_downloaded_with_its_own_filename(): void
     {
         Storage::fake('public');

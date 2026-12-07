@@ -13,7 +13,7 @@
 
 return [
 
-    'name' => env('PORTFOLIO_NAME', 'Zakaria'),
+    'name' => env('PORTFOLIO_NAME', 'Zakaria Amazian'),
 
     'email' => env('CONTACT_EMAIL', 'jouw@email.nl'),
 

@@ -13,6 +13,9 @@
     // Paginatitel: "Pagina | Zakaria" of alleen de sitenaam op de homepage.
     $fullTitle = $title ? $title.' | '.config('portfolio.name') : config('app.name');
     $canonical = url()->current();
+
+    // Zonder eigen afbeelding (bijv. een screenshot) gebruiken we de profielfoto als deelpreview.
+    $ogImage = $image ?? asset('images/profielfoto.jpg');
 @endphp
 
 <!DOCTYPE html>
@@ -33,9 +36,7 @@
     <meta property="og:title" content="{{ $fullTitle }}">
     <meta property="og:description" content="{{ $description }}">
     <meta property="og:url" content="{{ $canonical }}">
-    @if ($image)
-        <meta property="og:image" content="{{ $image }}">
-    @endif
+    <meta property="og:image" content="{{ $ogImage }}">
     <meta name="twitter:card" content="{{ $image ? 'summary_large_image' : 'summary' }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">

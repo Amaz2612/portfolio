@@ -40,7 +40,10 @@ return [
 
     'hero' => [
         'greeting' => 'Hoi, ik ben',
-        'role' => 'Student Software Development – op zoek naar een stageplek',
+        'role' => 'Stagiair Software Development',
+        'location' => 'Tiel',
+        'license' => 'Rijbewijs B',
+        'photo_alt' => 'Zakaria Amazian',
         'pitch' => 'Ik bouw webapplicaties met Laravel, PHP en JavaScript en vind het mooi om een idee om te zetten in werkende, nette code. Ik zoek een BPV-stage waar ik kan meebouwen aan echte projecten en veel kan leren van een ervaren team.',
         'cta_projects' => 'Bekijk projecten',
         'cta_github' => 'GitHub',
