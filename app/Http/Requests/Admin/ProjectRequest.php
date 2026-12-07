@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Admin;
 
 use App\Enums\ProjectRole;
+use App\Enums\ProjectStatus;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -33,7 +34,25 @@ class ProjectRequest extends FormRequest
                 ->values()
                 ->all(),
             'is_published' => $this->boolean('is_published'),
+            'roadmap' => $this->roadmapItems(),
         ]);
+    }
+
+    /**
+     * Roadmap-regels uit het formulier: lege regels weg, 'klaar' als boolean.
+     * Een volledig lege roadmap wordt null.
+     */
+    private function roadmapItems(): ?array
+    {
+        $items = collect($this->input('roadmap', []))
+            ->filter(fn ($item) => is_array($item) && trim((string) ($item['taak'] ?? '')) !== '')
+            ->map(fn (array $item) => [
+                'taak' => trim((string) $item['taak']),
+                'klaar' => filter_var($item['klaar'] ?? false, FILTER_VALIDATE_BOOLEAN),
+            ])
+            ->values();
+
+        return $items->isEmpty() ? null : $items->all();
     }
 
     public function rules(): array
@@ -44,7 +63,8 @@ class ProjectRequest extends FormRequest
             'title' => ['required', 'string', 'max:150'],
             'slug' => ['required', 'alpha_dash', 'max:150', Rule::unique('projects', 'slug')->ignore($project)],
             'summary' => ['required', 'string', 'max:300'],
-            'problem' => ['required', 'string', 'max:5000'],
+            // Bij een project in ontwikkeling is het probleem optioneel.
+            'problem' => [Rule::requiredIf($this->input('status') !== ProjectStatus::InDevelopment->value), 'nullable', 'string', 'max:5000'],
             'solution' => ['required', 'string', 'max:5000'],
             'learnings' => ['required', 'string', 'max:5000'],
             'tech' => ['required', 'array', 'min:1', 'max:15'],
@@ -52,6 +72,12 @@ class ProjectRequest extends FormRequest
             'role' => ['required', Rule::enum(ProjectRole::class)],
             'role_note' => ['nullable', 'string', 'max:150'],
             'badge' => ['nullable', 'string', 'max:50'],
+            'status' => ['required', Rule::enum(ProjectStatus::class)],
+            'progress' => ['nullable', 'integer', 'min:0', 'max:100'],
+            'roadmap' => ['nullable', 'array', 'max:30'],
+            'roadmap.*.taak' => ['required', 'string', 'max:150'],
+            'roadmap.*.klaar' => ['boolean'],
+            'verwachte_oplevering' => ['nullable', 'string', 'max:50'],
             'github_url' => ['nullable', 'url', 'max:255'],
             'demo_url' => ['nullable', 'url', 'max:255'],
             'sort_order' => ['nullable', 'integer', 'min:0', 'max:9999'],
@@ -83,6 +109,11 @@ class ProjectRequest extends FormRequest
             'role' => 'rol',
             'role_note' => 'toelichting rol',
             'badge' => 'label',
+            'status' => 'status',
+            'progress' => 'voortgang',
+            'roadmap' => 'roadmap',
+            'roadmap.*.taak' => 'roadmap-taak',
+            'verwachte_oplevering' => 'verwachte oplevering',
             'github_url' => 'GitHub-link',
             'demo_url' => 'demo-link',
             'sort_order' => 'volgorde',

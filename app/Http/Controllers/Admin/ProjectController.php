@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Enums\ProjectRole;
+use App\Enums\ProjectStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\ProjectRequest;
 use App\Models\Project;
@@ -25,8 +26,9 @@ class ProjectController extends Controller
     public function create(): View
     {
         return view('admin.projects.create', [
-            'project' => new Project(['role' => ProjectRole::Solo, 'is_published' => true, 'tech' => []]),
+            'project' => new Project(['role' => ProjectRole::Solo, 'status' => ProjectStatus::Completed, 'is_published' => true, 'tech' => []]),
             'roles' => ProjectRole::cases(),
+            'statuses' => ProjectStatus::cases(),
         ]);
     }
 
@@ -49,6 +51,7 @@ class ProjectController extends Controller
         return view('admin.projects.edit', [
             'project' => $project->load('screenshots'),
             'roles' => ProjectRole::cases(),
+            'statuses' => ProjectStatus::cases(),
         ]);
     }
 

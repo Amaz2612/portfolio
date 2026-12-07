@@ -6,10 +6,12 @@ import { initNavigation } from './modules/nav.js';
 import { initThemeToggle } from './modules/theme.js';
 import { initReveal } from './modules/reveal.js';
 import { initConfirmForms } from './modules/confirm.js';
+import { initRoadmapEditor } from './modules/roadmap-editor.js';
 
 document.addEventListener('DOMContentLoaded', () => {
     initNavigation();
     initThemeToggle();
     initReveal();
     initConfirmForms();
+    initRoadmapEditor();
 });

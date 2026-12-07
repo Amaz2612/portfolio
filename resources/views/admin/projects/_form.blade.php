@@ -4,6 +4,8 @@
     $tech = old('tech', $project->tech ?? []);
     $techValue = is_array($tech) ? implode(', ', $tech) : $tech;
     $currentRole = old('role', $project->role?->value);
+    $currentStatus = old('status', $project->status?->value);
+    $roadmap = old('roadmap', $project->roadmap) ?? [];
 @endphp
 
 @if ($errors->any())
@@ -38,8 +40,58 @@
 </fieldset>
 
 <fieldset class="admin-form__group">
+    <legend>Status en voortgang</legend>
+
+    <div class="form__row">
+        <div class="form__field">
+            <label for="field-status" class="form__label">{{ __('admin.projects.fields.status') }}</label>
+            <select id="field-status" name="status" @class(['form__input', 'has-error' => $errors->has('status')]) required>
+                @foreach ($statuses as $status)
+                    <option value="{{ $status->value }}" @selected($currentStatus === $status->value)>{{ $status->label() }}</option>
+                @endforeach
+            </select>
+            @error('status') <p class="form__error">{{ $message }}</p> @enderror
+        </div>
+        <x-form.field name="verwachte_oplevering" :label="__('admin.projects.fields.verwachte_oplevering')" :value="$project->verwachte_oplevering" :hint="__('admin.projects.fields.verwachte_oplevering_hint')" />
+    </div>
+
+    <x-form.field name="progress" type="number" min="0" max="100" :label="__('admin.projects.fields.progress')" :value="$project->progress" :hint="__('admin.projects.fields.progress_hint')" />
+
+    {{--
+        Roadmap-editor. Zonder JavaScript staat er altijd één lege regel om een taak toe te voegen;
+        met JavaScript (resources/js/modules/roadmap-editor.js) kun je regels toevoegen en verwijderen.
+    --}}
+    <div class="roadmap-editor" data-roadmap-editor data-next-index="{{ count($roadmap) + 1 }}">
+        <p class="form__label" id="roadmap-label">
+            {{ __('admin.projects.fields.roadmap') }}
+            <span class="form__hint">({{ __('admin.projects.fields.roadmap_hint') }})</span>
+        </p>
+
+        <ol class="roadmap-editor__list" role="list" aria-labelledby="roadmap-label" data-roadmap-list>
+            @foreach ($roadmap as $index => $item)
+                @include('admin.projects._roadmap-item', ['index' => $index, 'item' => $item])
+            @endforeach
+            @include('admin.projects._roadmap-item', ['index' => count($roadmap), 'item' => null])
+        </ol>
+
+        <template data-roadmap-template>
+            @include('admin.projects._roadmap-item', ['index' => '__INDEX__', 'item' => null])
+        </template>
+
+        @foreach (['roadmap', 'roadmap.*.taak'] as $key)
+            @error($key) <p class="form__error">{{ $message }}</p> @enderror
+        @endforeach
+
+        <button type="button" class="btn btn--secondary btn--small" data-roadmap-add hidden>
+            {{ __('admin.projects.roadmap.add') }}
+        </button>
+    </div>
+</fieldset>
+
+<fieldset class="admin-form__group">
     <legend>Verhaal (detailpagina)</legend>
-    <x-form.field name="problem" type="textarea" rows="5" :label="__('admin.projects.fields.problem')" :value="$project->problem" :hint="__('admin.projects.fields.paragraph_hint')" required />
+    <p class="form__hint">{{ __('admin.projects.fields.story_hint') }}</p>
+    <x-form.field name="problem" type="textarea" rows="5" :label="__('admin.projects.fields.problem')" :value="$project->problem" :hint="__('admin.projects.fields.problem_hint')" />
     <x-form.field name="solution" type="textarea" rows="7" :label="__('admin.projects.fields.solution')" :value="$project->solution" :hint="__('admin.projects.fields.paragraph_hint')" required />
     <x-form.field name="learnings" type="textarea" rows="5" :label="__('admin.projects.fields.learnings')" :value="$project->learnings" :hint="__('admin.projects.fields.paragraph_hint')" required />
 </fieldset>

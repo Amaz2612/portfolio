@@ -77,3 +77,8 @@ ol[role="list"] {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* Het hidden-attribuut moet altijd winnen, ook van bijv. display: flex op een component */
+[hidden] {
+    display: none !important;
+}

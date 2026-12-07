@@ -13,6 +13,7 @@
                     <tr>
                         <th scope="col">{{ __('admin.projects.columns.title') }}</th>
                         <th scope="col">{{ __('admin.projects.columns.role') }}</th>
+                        <th scope="col">{{ __('admin.projects.columns.phase') }}</th>
                         <th scope="col">{{ __('admin.projects.columns.screenshots') }}</th>
                         <th scope="col">{{ __('admin.projects.columns.status') }}</th>
                         <th scope="col">{{ __('admin.projects.columns.order') }}</th>
@@ -26,6 +27,9 @@
                                 <a href="{{ route('admin.projects.edit', $project) }}">{{ $project->title }}</a>
                             </th>
                             <td>{{ $project->role->label() }}</td>
+                            <td>
+                                {{ $project->status->label() }}@if ($project->isInDevelopment()) ({{ $project->progressPercentage() }}%)@endif
+                            </td>
                             <td>{{ $project->screenshots_count }}</td>
                             <td>
                                 <span @class(['status', 'status--on' => $project->is_published])>

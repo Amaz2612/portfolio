@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Enums\ProjectStatus;
 use App\Models\ContactMessage;
 use App\Models\Project;
 use App\Models\User;
@@ -96,6 +97,7 @@ class AdminAccessTest extends TestCase
                 'learnings' => 'Geleerd',
                 'tech' => 'PHP, Laravel, , PHP',
                 'role' => 'team',
+                'status' => 'afgerond',
                 'is_published' => '1',
                 'screenshots' => [$this->fakePng('home.png')],
             ])
@@ -121,6 +123,7 @@ class AdminAccessTest extends TestCase
             ...$project->only(['title', 'slug', 'summary', 'problem', 'solution', 'learnings']),
             'tech' => 'JavaScript',
             'role' => 'solo',
+            'status' => 'afgerond',
             'delete_screenshots' => [$screenshot->id],
         ])->assertSessionHasNoErrors();
 
@@ -130,6 +133,51 @@ class AdminAccessTest extends TestCase
 
         $this->delete(route('admin.projects.destroy', $project))->assertRedirect(route('admin.projects.index'));
         $this->assertModelMissing($project);
+    }
+
+    public function test_admin_can_save_a_project_in_development_with_roadmap(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->post('/admin/projecten', [
+                'title' => 'Laravel Project',
+                'summary' => 'Wordt nog gebouwd',
+                'solution' => 'Wat ik ga bouwen',
+                'learnings' => 'Wat ik wil leren',
+                'tech' => 'Laravel',
+                'role' => 'solo',
+                'status' => 'in_ontwikkeling',
+                'verwachte_oplevering' => 'Februari 2027',
+                'roadmap' => [
+                    ['taak' => 'Migrations', 'klaar' => '1'],
+                    ['taak' => 'Models', 'klaar' => '0'],
+                    ['taak' => '   ', 'klaar' => '0'], // lege regel wordt genegeerd
+                ],
+            ])
+            ->assertSessionHasNoErrors(); // probleem is niet verplicht bij een project in ontwikkeling
+
+        $project = Project::where('slug', 'laravel-project')->firstOrFail();
+        $this->assertSame(ProjectStatus::InDevelopment, $project->status);
+        $this->assertNull($project->problem);
+        $this->assertNull($project->progress);
+        $this->assertSame([
+            ['taak' => 'Migrations', 'klaar' => true],
+            ['taak' => 'Models', 'klaar' => false],
+        ], $project->roadmap);
+    }
+
+    public function test_problem_is_required_for_a_completed_project(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->post('/admin/projecten', [
+                'title' => 'Klaar Project',
+                'summary' => 'Afgerond',
+                'solution' => 'Oplossing',
+                'learnings' => 'Geleerd',
+                'tech' => 'PHP',
+                'role' => 'solo',
+                'status' => 'afgerond',
+            ])
+            ->assertSessionHasErrors('problem');
     }
 
     public function test_reading_a_message_marks_it_as_read(): void

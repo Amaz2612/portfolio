@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ProjectRole;
+use App\Enums\ProjectStatus;
 use Database\Factories\ProjectFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -25,6 +26,10 @@ class Project extends Model
         'role',
         'role_note',
         'badge',
+        'status',
+        'progress',
+        'roadmap',
+        'verwachte_oplevering',
         'github_url',
         'demo_url',
         'sort_order',
@@ -36,6 +41,9 @@ class Project extends Model
         return [
             'tech' => 'array',
             'role' => ProjectRole::class,
+            'status' => ProjectStatus::class,
+            'progress' => 'integer',
+            'roadmap' => 'array',
             'is_published' => 'boolean',
         ];
     }
@@ -52,6 +60,30 @@ class Project extends Model
     public function screenshots(): HasMany
     {
         return $this->hasMany(ProjectScreenshot::class)->orderBy('sort_order')->orderBy('id');
+    }
+
+    public function isInDevelopment(): bool
+    {
+        return $this->status === ProjectStatus::InDevelopment;
+    }
+
+    /**
+     * Voortgang in procenten (0–100).
+     * Is 'progress' ingevuld, dan geldt die waarde; anders het aandeel afgevinkte roadmap-items.
+     */
+    public function progressPercentage(): int
+    {
+        if ($this->progress !== null) {
+            return $this->progress;
+        }
+
+        $roadmap = collect($this->roadmap ?? []);
+
+        if ($roadmap->isEmpty()) {
+            return 0;
+        }
+
+        return (int) round($roadmap->where('klaar', true)->count() / $roadmap->count() * 100);
     }
 
     /** Alleen projecten die zichtbaar zijn op de publieke site. */
