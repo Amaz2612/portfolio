@@ -5,11 +5,14 @@
 @props([
     'title' => null,
     'description' => __('site.meta.description'),
+    'image' => null,        // absolute URL voor de deelpreview (Open Graph), optioneel
+    'type' => 'website',    // og:type, bijv. 'article' voor een projectpagina
 ])
 
 @php
     // Paginatitel: "Pagina | Zakaria" of alleen de sitenaam op de homepage.
     $fullTitle = $title ? $title.' | '.config('portfolio.name') : config('app.name');
+    $canonical = url()->current();
 @endphp
 
 <!DOCTYPE html>
@@ -21,6 +24,19 @@
 
     <title>{{ $fullTitle }}</title>
     <meta name="description" content="{{ $description }}">
+    <link rel="canonical" href="{{ $canonical }}">
+
+    {{-- Open Graph: zo ziet de link eruit als je hem deelt op LinkedIn, WhatsApp, enz. --}}
+    <meta property="og:type" content="{{ $type }}">
+    <meta property="og:site_name" content="{{ config('app.name') }}">
+    <meta property="og:locale" content="nl_NL">
+    <meta property="og:title" content="{{ $fullTitle }}">
+    <meta property="og:description" content="{{ $description }}">
+    <meta property="og:url" content="{{ $canonical }}">
+    @if ($image)
+        <meta property="og:image" content="{{ $image }}">
+    @endif
+    <meta name="twitter:card" content="{{ $image ? 'summary_large_image' : 'summary' }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

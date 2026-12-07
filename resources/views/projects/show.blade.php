@@ -1,4 +1,9 @@
-<x-layouts.app :title="$project->title" :description="$project->summary">
+<x-layouts.app
+    :title="$project->title"
+    :description="$project->summary"
+    :image="$project->screenshots->first() ? url($project->screenshots->first()->url) : null"
+    type="article"
+>
     <article class="project-detail">
         <header class="project-detail__header">
             <div class="container">
