@@ -1,0 +1,123 @@
+/* Grid van kaarten: 1 kolom op mobiel, automatisch meer kolommen op grotere schermen */
+.card-grid {
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+
+.card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    padding: var(--space-6);
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    transition: border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+/* Hover/focus-effect op de hele kaart */
+.card:hover,
+.card:focus-within {
+    border-color: var(--color-accent);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+/* "Stretched link": de titel-link bedekt de hele kaart */
+.card__link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.card__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+}
+
+.card__link:hover {
+    color: inherit;
+}
+
+/* Focus-ring op de kaart in plaats van alleen op de titel */
+.card__link:focus-visible {
+    outline: none;
+}
+
+.card__link:focus-visible::after {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+/* --- Projectkaart --- */
+.project-card__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.project-card__role {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--fs-sm);
+    color: var(--color-text-muted);
+}
+
+.project-card__role svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.project-card__title {
+    font-size: var(--fs-xl);
+}
+
+.project-card__summary {
+    color: var(--color-text-muted);
+}
+
+.project-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4);
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+}
+
+/* Externe links liggen boven de stretched link, zodat ze apart klikbaar zijn */
+.project-card__extern {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    text-decoration: none;
+}
+
+.project-card__extern svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+.project-card__more {
+    margin-left: auto;
+    color: var(--color-accent);
+    transition: transform var(--transition);
+}
+
+.project-card__more svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.card:hover .project-card__more {
+    transform: translateX(4px);
+}

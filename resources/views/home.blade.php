@@ -3,4 +3,5 @@
     @include('sections.hero')
     @include('sections.about')
     @include('sections.skills')
+    @include('sections.projects')
 </x-layouts.app>

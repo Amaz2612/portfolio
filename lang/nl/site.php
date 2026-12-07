@@ -89,6 +89,28 @@ return [
         ],
     ],
 
+    'projects' => [
+        'eyebrow' => '03 — Projecten',
+        'title' => 'Projecten',
+        'intro' => 'Een selectie van projecten waar ik aan gewerkt heb. Klik op een project voor het hele verhaal.',
+        'empty' => 'Er staan nog geen projecten online.',
+        'role' => 'Rol',
+        'tech' => 'Technieken',
+        'view' => 'Bekijk project',
+        'github' => 'Code op GitHub',
+        'demo' => 'Live demo',
+        'back' => 'Terug naar alle projecten',
+        'problem' => 'Het probleem',
+        'solution' => 'De oplossing',
+        'learnings' => 'Wat ik geleerd heb',
+        'screenshots' => 'Screenshots',
+        'no_screenshots' => 'Screenshots volgen binnenkort.',
+        'screenshot_alt' => 'Screenshot van :title',
+        'previous' => 'Vorig project',
+        'next' => 'Volgend project',
+        'more' => 'Meer projecten',
+    ],
+
     'footer' => [
         'made_with' => 'Gebouwd met Laravel, Blade en vanilla JavaScript.',
     ],

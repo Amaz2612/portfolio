@@ -1,0 +1,44 @@
+{{--
+    Projectkaart. De hele kaart is klikbaar via de titel-link (zie .card__link::after in CSS),
+    terwijl de GitHub- en demo-links apart aanklikbaar blijven.
+--}}
+@props(['project'])
+
+<article class="card project-card" data-reveal>
+    <div class="project-card__meta">
+        <span class="project-card__role">
+            <x-icon :name="$project->role->icon()" />
+            {{ $project->role->label() }}
+        </span>
+    </div>
+
+    <h3 class="project-card__title">
+        <a href="{{ route('projects.show', $project) }}" class="card__link">{{ $project->title }}</a>
+    </h3>
+
+    <p class="project-card__summary">{{ $project->summary }}</p>
+
+    <ul class="badge-list project-card__tech" role="list" aria-label="{{ __('site.projects.tech') }}">
+        @foreach ($project->tech as $tech)
+            <li class="badge badge--tag">{{ $tech }}</li>
+        @endforeach
+    </ul>
+
+    <div class="project-card__links">
+        @if ($project->github_url)
+            <a href="{{ $project->github_url }}" class="project-card__extern" target="_blank" rel="noopener">
+                <x-icon name="github" />
+                {{ __('site.projects.github') }}<span class="visually-hidden">: {{ $project->title }}</span>
+            </a>
+        @endif
+        @if ($project->demo_url)
+            <a href="{{ $project->demo_url }}" class="project-card__extern" target="_blank" rel="noopener">
+                <x-icon name="external" />
+                {{ __('site.projects.demo') }}<span class="visually-hidden">: {{ $project->title }}</span>
+            </a>
+        @endif
+        <span class="project-card__more" aria-hidden="true">
+            <x-icon name="arrow-right" />
+        </span>
+    </div>
+</article>
