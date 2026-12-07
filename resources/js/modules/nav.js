@@ -42,4 +42,37 @@ export function initNavigation() {
     const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+
+    highlightCurrentSection(menu);
+}
+
+/**
+ * "Scrollspy": markeert in de navigatie de sectie die nu in beeld is.
+ * Werkt alleen op de homepage, waar de secties bestaan.
+ */
+function highlightCurrentSection(menu) {
+    const links = [...menu.querySelectorAll('[data-nav-link]')];
+    const sections = links
+        .map((link) => document.getElementById(link.hash.slice(1)))
+        .filter(Boolean);
+
+    if (sections.length === 0 || !('IntersectionObserver' in window)) return;
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+            entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                links.forEach((link) => {
+                    const active = link.hash === `#${entry.target.id}`;
+                    link.classList.toggle('is-active', active);
+                    // aria-current="location" vertelt screenreaders welke sectie actief is
+                    active ? link.setAttribute('aria-current', 'location') : link.removeAttribute('aria-current');
+                });
+            });
+        },
+        // Een sectie telt als "actief" wanneer hij het midden van het scherm raakt.
+        { rootMargin: '-50% 0px -50% 0px' },
+    );
+
+    sections.forEach((section) => observer.observe(section));
 }

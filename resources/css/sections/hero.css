@@ -66,9 +66,15 @@
     margin-top: var(--space-8);
 }
 
-/* Decoratief "code-venster" */
+/* Decoratief "code-venster": blijft in beide thema's donker, zoals een echte editor */
 .code-window {
-    background: var(--color-surface);
+    --color-text: #e6edf3;
+    --color-text-muted: #8b98a9;
+    --color-border: #253041;
+    --color-accent: #2dd4bf;
+
+    color: var(--color-text);
+    background: #121821;
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
     box-shadow: var(--shadow);

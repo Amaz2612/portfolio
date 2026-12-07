@@ -1,7 +1,7 @@
 {{-- $repositories is null als de GitHub API niet bereikbaar is: dan tonen we een nette fallback. --}}
 <section id="github" class="section" aria-labelledby="github-title">
     <div class="container">
-        <header class="section__header">
+        <header class="section__header" data-reveal>
             <span class="section__eyebrow">{{ __('site.github.eyebrow') }}</span>
             <h2 id="github-title">{{ __('site.github.title') }}</h2>
             <p class="section__intro">{{ __('site.github.intro') }}</p>

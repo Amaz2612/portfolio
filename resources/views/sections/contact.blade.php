@@ -1,7 +1,7 @@
 <section id="contact" class="section section--alt" aria-labelledby="contact-title">
     <div class="container contact">
         <div class="contact__intro">
-            <header class="section__header">
+            <header class="section__header" data-reveal>
                 <span class="section__eyebrow">{{ __('site.contact.eyebrow') }}</span>
                 <h2 id="contact-title">{{ __('site.contact.title') }}</h2>
                 <p class="section__intro">{{ __('site.contact.intro') }}</p>

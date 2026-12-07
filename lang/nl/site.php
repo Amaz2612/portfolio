@@ -32,6 +32,11 @@ return [
         'close_menu' => 'Menu sluiten',
     ],
 
+    'theme' => [
+        'to_light' => 'Schakel naar licht thema',
+        'to_dark' => 'Schakel naar donker thema',
+    ],
+
     'hero' => [
         'greeting' => 'Hoi, ik ben',
         'role' => 'Student Software Development – op zoek naar een stageplek',

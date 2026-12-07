@@ -47,3 +47,27 @@
     --transition: 200ms ease;
     --header-height: 4rem;
 }
+
+/*
+ * Licht thema: alleen de kleuren veranderen, de rest blijft gelijk.
+ * Het attribuut data-theme op <html> wordt gezet door resources/js/modules/theme.js.
+ * Contrast is gecontroleerd op minimaal WCAG AA (4.5:1) voor tekst.
+ */
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    --color-bg: #f8fafc;
+    --color-surface: #ffffff;
+    --color-surface-2: #f1f5f9;
+    --color-border: #e2e8f0;
+    --color-text: #0f172a;
+    --color-text-muted: #475569;
+    --color-accent: #0f766e;
+    --color-accent-hover: #115e59;
+    --color-accent-contrast: #ffffff;
+    --color-accent-soft: rgb(15 118 110 / 0.1);
+    --color-danger: #b91c1c;
+    --color-success: #15803d;
+    --header-bg: rgb(248 250 252 / 0.85);
+    --shadow: 0 10px 30px -12px rgb(15 23 42 / 0.18);
+}

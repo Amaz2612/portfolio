@@ -1,6 +1,6 @@
 <section id="projecten" class="section section--alt" aria-labelledby="projects-title">
     <div class="container">
-        <header class="section__header">
+        <header class="section__header" data-reveal>
             <span class="section__eyebrow">{{ __('site.projects.eyebrow') }}</span>
             <h2 id="projects-title">{{ __('site.projects.title') }}</h2>
             <p class="section__intro">{{ __('site.projects.intro') }}</p>
