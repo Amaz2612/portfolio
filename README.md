@@ -145,8 +145,6 @@ De site draait op elke host met PHP 8.2+ (bijv. een VPS, Laravel Forge, Ploi of 
 Deze placeholders moet ik nog aanpassen:
 
 - [ ] `LINKEDIN_URL` in `.env` (de LinkedIn-link verschijnt automatisch zodra hij is ingevuld)
-- [ ] Beschikbaarheid in `lang/nl/site.php` → `about.facts.availability` (nu `[Vanaf maand jaar, X dagen per week]`)
-- [ ] Repository `portfolio` aanmaken op GitHub (de seeder linkt naar `github.com/Amaz2612/portfolio`), of de link aanpassen in het beheer
 - [ ] Repository `film-beheer-app` openbaar maken op GitHub (de link geeft nu een 404), of de link aanpassen in het beheer
 - [ ] Projectteksten in het beheer nalopen, met name de technieken van Formulierensysteem Digikrachtig en de rol bij Film Beheer App
 - [ ] Screenshots van mijn projecten uploaden via `/admin`

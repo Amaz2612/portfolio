@@ -67,7 +67,7 @@ return [
             ],
             'availability' => [
                 'label' => 'Beschikbaarheid',
-                'value' => '[Vanaf maand jaar, X dagen per week]',
+                'value' => 'Vanaf 1 februari 2027',
             ],
             'languages' => [
                 'label' => 'Talen',
