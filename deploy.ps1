@@ -79,8 +79,8 @@ sudo systemctl reload php8.3-fpm
 trap - ERR
 "@
 
-# Windows-regeleinden weghalen, anders snapt bash het script niet.
-$remote.Replace("`r", '') | ssh $sshHost 'bash -s'
+# PowerShell stuurt Windows-regeleinden mee; die haalt tr eruit, anders snapt bash het script niet.
+$remote | ssh $sshHost "tr -d '\r' | bash -s"
 Assert-Success 'Deploy op de server'
 
 Step 'Klaar: https://zakariaamazian.nl'
