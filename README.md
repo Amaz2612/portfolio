@@ -109,6 +109,18 @@ De tests gebruiken een SQLite-database in het geheugen en doen nooit echte reque
 
 ## Deployment
 
+De site staat live op **https://zakariaamazian.nl** (Ubuntu-VPS met Nginx, PHP-FPM 8.3 en Let's Encrypt).
+
+Een update zet ik live met:
+
+```powershell
+.\deploy.ps1
+```
+
+Het script controleert dat alles gecommit is, pusht naar `main`, bouwt de assets lokaal en uploadt ze. Daarna voert het op de server `git pull`, `composer install`, de migraties en het opnieuw opbouwen van de caches uit, in onderhoudsmodus. Gaat er iets mis, dan komt de site automatisch weer online. Het script verwacht een SSH-host `portfolio` in `~/.ssh/config`.
+
+### Zelf installeren
+
 De site draait op elke host met PHP 8.2+ (bijv. een VPS, Laravel Forge, Ploi of shared hosting met SSH).
 
 1. Zet de code op de server (bijv. `git clone`) en wijs de **document root naar de map `public/`**.
@@ -150,7 +162,7 @@ Deze placeholders moet ik nog aanpassen:
 - [ ] Screenshots van mijn projecten uploaden via `/admin`
 - [ ] Projecten in ontwikkeling invullen via `/admin`: de omschrijvingen (`[PLACEHOLDER: ...]`). Zodra er een repository is, de GitHub-link invullen.
 - [ ] Beschrijvingen toevoegen aan mijn repo's op GitHub (die worden in de GitHub-sectie getoond)
-- [ ] SMTP-gegevens instellen voor productie
+- [x] SMTP-gegevens instellen voor productie
 
 ## Licentie
 
